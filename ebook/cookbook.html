@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eat Healthy, Live Happy — Royal Digital Cookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    :root {
+      --emerald: #133a2e;
+      --emerald-deep: #0b241c;
+      --gold: #c59b38;
+      --gold-soft: #f7eed6;
+      --berry: #9e2a4b;
+      --berry-soft: #fceef2;
+      --saffron: #c96f1b;
+      --saffron-soft: #fdf2e3;
+      --ivory: #faf6ee;
+      --white: #ffffff;
+      --border: #dfd3b8;
+      --text: #1e2622;
+      --muted: #59635d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 11pt;
+      background: #fff;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--emerald-deep);
+      line-height: 1.15;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* Royal Cover */
+    .royal-cover {
+      min-height: 262mm;
+      background: linear-gradient(165deg, var(--ivory) 0%, #f3ebd9 100%);
+      border: 3px double var(--gold);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+    .royal-crest {
+      display: inline-block;
+      background: var(--emerald);
+      color: var(--gold-soft);
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      margin: 0 auto 14px;
+    }
+    .royal-cover h1 {
+      font-size: 34pt;
+      color: var(--emerald-deep);
+      margin-bottom: 8px;
+    }
+    .royal-subtitle {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15pt;
+      color: var(--berry);
+      margin-bottom: 14px;
+    }
+    .gold-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 18px;
+    }
+    .cover-avatar-frame {
+      width: 290px;
+      height: 290px;
+      margin: 0 auto 18px;
+      border-radius: 145px 145px 20px 20px;
+      overflow: hidden;
+      border: 4px solid var(--gold);
+      box-shadow: 0 16px 36px rgba(19, 58, 46, 0.18);
+    }
+    .cover-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-highlights {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cover-pill {
+      background: #fff;
+      border: 1px solid var(--gold);
+      color: var(--emerald);
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .cover-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 9pt;
+      color: var(--emerald);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Royal Hotel Menu Spread: LEFT = Menu / Recipe Info, RIGHT = Plated Dish */
+    .menu-page-header {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .menu-page-header .chapter-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .menu-page-header h2 {
+      font-size: 21pt;
+      color: var(--emerald-deep);
+    }
+
+    .hotel-menu-spread {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .menu-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .menu-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .royal-dish-frame {
+      background: var(--ivory);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 10px 24px rgba(19, 58, 46, 0.1);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .royal-dish-frame img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .dish-caption {
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 11.5pt;
+      color: var(--emerald-deep);
+      padding-top: 8px;
+      font-weight: 600;
+    }
+
+    .menu-item-card {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 15px 17px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .menu-item-card.gold-accent { border-left-color: var(--saffron); background: #fffcf6; }
+    .menu-item-card.berry-accent { border-left-color: var(--berry); background: #fff9fb; border-color: #f0cfd8; }
+
+    .menu-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .menu-item-top h3 {
+      font-size: 14.5pt;
+      color: var(--emerald-deep);
+    }
+    .berry-accent .menu-item-top h3 { color: var(--berry); }
+
+    .macro-tag {
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e4efe9;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .macro-tag.gold { background: var(--saffron-soft); color: var(--saffron); }
+    .macro-tag.berry { background: var(--berry-soft); color: var(--berry); }
+
+    .menu-item-card p {
+      font-size: 10.2pt;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .gut-tip {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+    .berry-accent .gut-tip { color: var(--berry); }
+
+    .chef-banner {
+      background: var(--emerald);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--gold);
+      font-size: 10pt;
+      line-height: 1.55;
+      margin-top: 6px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .chef-banner strong {
+      color: var(--gold-soft);
+    }
+
+    /* Two-Column Extra Recipes & Tables */
+    .recipe-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 8.8pt;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+    th {
+      background: var(--emerald);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: var(--ivory); }
+  </style>
+</head>
+<body>
+
+  <!-- ROYAL COVER PAGE -->
+  <section class="royal-cover">
+    <div>
+      <div class="royal-crest">Healthy Cooking Wellness • Royal Edition</div>
+      <h1>Eat Healthy, Live Happy</h1>
+      <div class="royal-subtitle">The Royal Gut-Reset, Healthy Weight Gain &amp; Guilt-Free Sweets Cookbook</div>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="cover-avatar-frame">
+      <img src="../assets/avatar.jpg" alt="Healthy Cooking Wellness Host" />
+    </div>
+
+    <div>
+      <div class="cover-highlights">
+        <span class="cover-pill">🌿 50+ Everyday Recipes</span>
+        <span class="cover-pill">🍨 Homemade Shakes, Ice Cream &amp; Cakes</span>
+        <span class="cover-pill">🇮🇳🇺🇸 India &amp; USA Kitchens</span>
+      </div>
+      <p style="font-size: 9.8pt; color: var(--muted); max-width: 440px; margin: 0 auto 12px;">
+        Clean Calories • Zero Bloating • 5–15 Minute Prep • 30-Day Meal Plan
+      </p>
+      <div class="cover-footer">
+        @healthy.cooking.wellness • Digital Edition
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION & PANTRY -->
+  <section class="page-break">
+    <div class="menu-page-header">
+      <div>
+        <span class="chapter-label">Welcome &amp; Foundation</span>
+        <h2>The Royal Gut-Absorption Method</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--muted);">India &amp; USA Dual Guide</span>
+    </div>
+
+    <div class="hotel-menu-spread">
+      <div class="menu-left-col">
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>Why You Aren't Gaining Healthy Weight</h3>
+            <span class="macro-tag">Core Principle</span>
+          </div>
+          <p>Eating heavy junk food only causes bloating and fatigue. When you soothe your gut first with warm spices, soaked nuts, and probiotics, your body absorbs every calorie and builds real strength.</p>
+        </div>
+
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>🇮🇳 Indian Pantry Staples</h3>
+            <span class="macro-tag gold">Desi Kitchen</span>
+          </div>
+          <p>Moong dal, besan, ragi, poha, pure desi ghee, fresh dahi, paneer, hing, cumin, ginger, fennel (saunf), cardamom, dates, almonds &amp; makhana.</p>
+        </div>
+
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>🇺🇸 USA / Western Pantry Staples</h3>
+            <span class="macro-tag">Western Kitchen</span>
+          </div>
+          <p>Rolled oats, quinoa, sourdough, chickpea flour, extra virgin olive oil, avocado, Greek yogurt, kefir, walnuts, chia seeds, maple syrup &amp; almond flour.</p>
+        </div>
+      </div>
+
+      <div class="menu-right-col">
+        <div class="royal-dish-frame">
+          <img src="../assets/chapter_pantry.jpg" alt="Royal Gut Healing Spices and Oils" />
+          <div class="dish-caption">Pure Ghee, Cold-Pressed Olive Oil &amp; Healing Spices</div>
+        </div>
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>How to Use This Cookbook</h3>
+            <span class="macro-tag gold">3 Easy Steps</span>
+          </div>
+          <p><strong>1.</strong> Start every morning with a warm gut-activating drink before breakfast.</p>
+          <p><strong>2.</strong> Pick any 1 breakfast, 1 comfort bowl, and 1 sweet treat daily.</p>
+          <p><strong>3.</strong> Follow the India or USA pantry swaps—both give identical nutrition.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chef-banner">
+      <strong>Chef's Promise:</strong> Every single recipe in this book is crafted to help you gain healthy, natural strength without bloating, heaviness, or refined sugar.
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 & 2: MORNING DRINKS & BREAKFAST (LEFT MENU, RIGHT DISH) -->
+  <section class="page-break">
+    <div class="menu-page-header">
+      <div>
+        <span class="chapter-label">Chapters 1 &amp; 2 • Morning Menu</span>
+        <h2>Gut-First Morning Drinks &amp; Power Breakfasts</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--berry); font-weight: 700;">460–620 kcal</span>
+    </div>
+
+    <div class="hotel-menu-spread">
+      <div class="menu-left-col">
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>1. Warm Ginger-Fennel Gut Elixir</h3>
+            <span class="macro-tag gold">25 kcal • Starter</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 cup warm water, 1/2 tsp grated ginger, 1/2 tsp fennel (saunf), lemon.</p>
+          <p class="gut-tip">✨ Wakes up digestive enzymes &amp; stops morning bloating.</p>
+        </div>
+
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>2. Creamy Banana-Date &amp; Cardamom Shake</h3>
+            <span class="macro-tag gold">520 kcal • 18g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 banana, 2 soaked dates, 1 tbsp peanut butter, 2 tbsp oats, 1 cup milk, cardamom.</p>
+          <p class="gut-tip">✨ Heavy clean calories that feel light on your stomach.</p>
+        </div>
+
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>3. Savory Chickpea/Besan Protein Chilla</h3>
+            <span class="macro-tag">480 kcal • 24g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1/2 cup besan, bell peppers, spinach, cumin, 1 tsp ghee/olive oil, grated paneer/avocado.</p>
+          <p class="gut-tip">✨ Crispy high-protein breakfast with zero gluten heaviness.</p>
+        </div>
+
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>4. Sourdough Avocado &amp; Egg Toast</h3>
+            <span class="macro-tag">510 kcal • 22g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 2 slices toasted sourdough, 1/2 avocado, 2 soft eggs/tofu, 1 tbsp hemp seeds.</p>
+          <p class="gut-tip">✨ Naturally fermented sourdough for effortless digestion.</p>
+        </div>
+      </div>
+
+      <div class="menu-right-col">
+        <div class="royal-dish-frame">
+          <img src="../assets/chapter_breakfast.jpg" alt="Banana Date Smoothie and Savory Chilla" />
+          <div class="dish-caption">Banana-Date Shake, Savory Chilla &amp; Sourdough Toast</div>
+        </div>
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>5. Overnight Oats &amp; Walnuts</h3>
+            <span class="macro-tag gold">560 kcal • 21g Protein</span>
+          </div>
+          <p>Mix 1/2 cup rolled oats, 1 tbsp chia seeds, 1/2 cup Greek yogurt or dahi, 1/2 cup milk, 6 walnuts, and 1 tsp maple syrup or jaggery in a jar overnight.</p>
+          <p class="gut-tip">✨ Prebiotic oats + probiotic yogurt in one grab-and-go jar.</p>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>6. Ragi &amp; Banana Porridge</h3>
+            <span class="macro-tag">490 kcal • Calcium Rich</span>
+          </div>
+          <p>Whisk 3 tbsp ragi flour into 1 cup warm milk until thick, then stir in 1 mashed banana and 1 tbsp almond butter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 & 4: COMFORT LUNCHES & DINNERS (LEFT MENU, RIGHT DISH) -->
+  <section class="page-break">
+    <div class="menu-page-header">
+      <div>
+        <span class="chapter-label">Chapters 3 &amp; 4 • Main Course Menu</span>
+        <h2>Royal Comfort Bowls, Khichdi &amp; Light Dinners</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--emerald); font-weight: 700;">490–640 kcal</span>
+    </div>
+
+    <div class="hotel-menu-spread">
+      <div class="menu-left-col">
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>1. One-Pot Gut-Reset Khichdi</h3>
+            <span class="macro-tag">580 kcal • 22g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1/3 cup yellow moong dal, 1/3 cup rice, ginger, turmeric, hing, 1.5 tbsp ghee, pumpkin seeds, fresh curd.</p>
+          <p class="gut-tip">✨ Complete amino acids + gentle warmth for gut repair.</p>
+        </div>
+
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>2. Mediterranean Chickpea Quinoa Bowl</h3>
+            <span class="macro-tag">610 kcal • 23g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 cup quinoa, 1/2 cup boiled chickpeas, roasted peppers, 1.5 tbsp olive oil, feta/paneer, tahini.</p>
+          <p class="gut-tip">✨ Prebiotic fiber + anti-inflammatory extra virgin olive oil.</p>
+        </div>
+
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>3. Coconut-Turmeric Dal &amp; Jeera Rice</h3>
+            <span class="macro-tag gold">570 kcal • 20g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 cup cooked lentils, 1/3 cup coconut milk, cumin, garlic, basmati rice cooked with 1 tsp ghee.</p>
+          <p class="gut-tip">✨ Creamy coconut MCTs give fast, clean energy.</p>
+        </div>
+
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>4. Herb-Roasted Paneer / Chicken &amp; Sweet Potato</h3>
+            <span class="macro-tag">560 kcal • 32g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 150g paneer/tofu/chicken, 1 roasted sweet potato, sautéed spinach in olive oil, oregano.</p>
+          <p class="gut-tip">✨ Resistant starch in sweet potato feeds good gut bacteria.</p>
+        </div>
+      </div>
+
+      <div class="menu-right-col">
+        <div class="royal-dish-frame">
+          <img src="../assets/chapter_meals.jpg" alt="Royal Comfort Khichdi and Quinoa Bowl" />
+          <div class="dish-caption">Comfort Bowls with Roasted Veggies, Seeds &amp; Probiotic Curd</div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-top">
+            <h3>5. Probiotic Curd Rice (Dahi Chawal)</h3>
+            <span class="macro-tag">530 kcal • 16g Protein</span>
+          </div>
+          <p>Mash 1 cup soft-cooked rice with 3/4 cup fresh curd or Greek yogurt. Top with tempered mustard seeds, curry leaves, grated ginger, and 10 roasted cashews.</p>
+          <p class="gut-tip">✨ Cooling probiotic meal ideal for sensitive stomachs.</p>
+        </div>
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>6. Warm Mung &amp; Spinach Stew</h3>
+            <span class="macro-tag gold">490 kcal • 21g Protein</span>
+          </div>
+          <p>Simmer 1 cup cooked mung beans with 1/3 cup coconut milk, ginger, and cumin, then wilt in 2 cups baby spinach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 (PART 1): ROYAL SWEET DISHES — SHAKES & HOMEMADE ICE CREAM -->
+  <section class="page-break">
+    <div class="menu-page-header" style="border-bottom-color: var(--berry);">
+      <div>
+        <span class="chapter-label" style="color: var(--berry);">Chapter 5 • Royal Sweet Menu (Part 1)</span>
+        <h2 style="color: var(--berry);">Homemade Shakes &amp; Healthy Ice Cream</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--berry); font-weight: 700;">0g Refined Sugar 🍨</span>
+    </div>
+
+    <div class="hotel-menu-spread">
+      <div class="menu-left-col">
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>1. Creamy Choco-Date Peanut Butter Shake</h3>
+            <span class="macro-tag berry">540 kcal • 19g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 frozen banana, 3 pitted dates, 1.5 tbsp peanut butter, 1 tbsp raw cacao, 1 cup milk, pinch sea salt.</p>
+          <p class="gut-tip">🍓 Thick diner-style milkshake sweetened only with dates.</p>
+        </div>
+
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>2. Berry &amp; Banana Soft-Serve Ice Cream</h3>
+            <span class="macro-tag berry">290 kcal • 2-Ingredient</span>
+          </div>
+          <p><strong>Ingredients:</strong> 2 frozen bananas, 1/2 cup frozen berries, 2 tbsp Greek yogurt/coconut cream, fresh mint &amp; pistachios.</p>
+          <p class="gut-tip">🍨 Blend frozen fruit + yogurt for instant creamy nice cream.</p>
+        </div>
+
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>3. Pistachio-Cardamom Kulfi Nice Cream</h3>
+            <span class="macro-tag berry">360 kcal • 11g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 2 frozen bananas, 1/4 cup hung curd/Greek yogurt, 2 tbsp pistachios, 1/4 tsp cardamom, saffron.</p>
+          <p class="gut-tip">✨ Probiotic-rich royal kulfi without heavy cream or white sugar.</p>
+        </div>
+
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>4. Dark Chocolate Avocado Mousse</h3>
+            <span class="macro-tag berry">410 kcal • 8g Fiber</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 ripe avocado, 2 tbsp raw cacao, 3 tbsp date paste/maple, 2 tbsp milk, vanilla, crushed walnuts.</p>
+          <p class="gut-tip">🍫 Silky, rich chocolate mousse packed with prebiotic fiber.</p>
+        </div>
+      </div>
+
+      <div class="menu-right-col">
+        <div class="royal-dish-frame" style="border-color: var(--berry);">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="Homemade Berry Ice Cream and Chocolate Date Shake" />
+          <div class="dish-caption" style="color: var(--berry);">Berry-Pistachio Nice Cream &amp; Choco-Date Shake</div>
+        </div>
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>5. Rose &amp; Pistachio Yogurt Parfait</h3>
+            <span class="macro-tag berry">430 kcal • 20g Protein</span>
+          </div>
+          <p>Layer 1 cup thick Greek yogurt or hung curd with 1 tsp raw honey, 1/4 tsp rose water, 2 tbsp crushed pistachios, pomegranate seeds, and crunchy granola.</p>
+          <p class="gut-tip">🌹 Probiotic dessert that satisfies sweet cravings in 2 minutes.</p>
+        </div>
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>6. Mango-Cardamom Lassi Shake</h3>
+            <span class="macro-tag berry">460 kcal • 15g Protein</span>
+          </div>
+          <p>Blend 1 cup sweet ripe mango, 3/4 cup fresh curd or kefir, 1 tbsp soaked cashews, and a pinch of cardamom until velvety smooth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 (PART 2): ROYAL SWEET DISHES — HOMEMADE BREAD, CAKES & SWEETS -->
+  <section class="page-break">
+    <div class="menu-page-header" style="border-bottom-color: var(--berry);">
+      <div>
+        <span class="chapter-label" style="color: var(--berry);">Chapter 5 • Royal Sweet Menu (Part 2)</span>
+        <h2 style="color: var(--berry);">Homemade Banana Bread, Cakes &amp; Warm Sweets</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--berry); font-weight: 700;">100% Homemade 🍰</span>
+    </div>
+
+    <div class="hotel-menu-spread">
+      <div class="menu-left-col">
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>6. Warm Cinnamon Banana-Walnut Oat Bread</h3>
+            <span class="macro-tag gold">340 kcal / 2 slices • 10g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 3 ripe bananas, 1.5 cups oat flour, 2 eggs/flax eggs, 3 tbsp melted ghee, 1/2 cup walnuts, 1 tsp cinnamon, 1 tsp baking powder.</p>
+          <p class="gut-tip">🍞 Bake 35–40 mins at 175°C (350°F). 100% whole-grain oat flour.</p>
+        </div>
+
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>7. Flourless Almond-Date Chocolate Cake</h3>
+            <span class="macro-tag berry">390 kcal / slice • 10g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1.5 cups almond flour, 1/2 cup date paste, 3 tbsp raw cacao, 2 eggs, 2 tbsp melted ghee/coconut oil, 1/2 tsp baking soda.</p>
+          <p class="gut-tip">🍰 Bake 22 mins at 175°C (350°F). Rich, fudgy &amp; gluten-free.</p>
+        </div>
+
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>8. 2-Minute Banana-Walnut Mug Cake</h3>
+            <span class="macro-tag berry">400 kcal • 12g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1 mashed banana, 3 tbsp oat flour, 1 tbsp almond butter, 1 tbsp walnuts, 1/4 tsp baking powder.</p>
+          <p class="gut-tip">⏱️ Microwave 90 seconds for an instant warm dessert.</p>
+        </div>
+
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>9. Cardamom &amp; Saffron Chia-Oat Kheer</h3>
+            <span class="macro-tag gold">420 kcal • 13g Protein</span>
+          </div>
+          <p><strong>Ingredients:</strong> 1/3 cup oats, 1 tbsp chia, 1.5 cups milk, 2 chopped dates, saffron, cardamom &amp; pistachios.</p>
+          <p class="gut-tip">✨ Warm, soothing royal Indian sweet dish with soluble fiber.</p>
+        </div>
+      </div>
+
+      <div class="menu-right-col">
+        <div class="royal-dish-frame" style="border-color: var(--berry);">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="Homemade Banana Walnut Bread and Chocolate Cake" />
+          <div class="dish-caption" style="color: var(--berry);">Banana-Walnut Oat Bread &amp; Flourless Chocolate Cake</div>
+        </div>
+        <div class="menu-item-card gold-accent">
+          <div class="menu-item-top">
+            <h3>10. No-Bake Date Peanut Butter Balls</h3>
+            <span class="macro-tag gold">380 kcal (3 balls)</span>
+          </div>
+          <p>Mash 8 soft pitted dates with 3 tbsp natural peanut butter, 1/2 cup rolled oats, 1 tbsp chia seeds, and sea salt. Roll into bite-sized balls and chill.</p>
+          <p class="gut-tip">🥜 Whole-food fiber + clean fats for effortless afternoon calories.</p>
+        </div>
+        <div class="menu-item-card berry-accent">
+          <div class="menu-item-top">
+            <h3>11. Ghee Caramelized Makhana</h3>
+            <span class="macro-tag berry">320 kcal • Crunchy</span>
+          </div>
+          <p>Dry-roast 2 cups makhana crisp, then toss in 1 tbsp warm ghee, 1.5 tbsp melted jaggery or maple, cardamom, and sesame seeds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6 & 7: 30-DAY PLAN & KITCHEN RULES -->
+  <section class="page-break">
+    <div class="menu-page-header">
+      <div>
+        <span class="chapter-label">Chapters 6 &amp; 7 • Your 30-Day Roadmap</span>
+        <h2>5 Golden Gut Rules &amp; 30-Day Meal Plan</h2>
+      </div>
+      <span style="font-size: 8.5pt; color: var(--emerald); font-weight: 700;">Daily Guide</span>
+    </div>
+
+    <div class="recipe-grid-2" style="margin-bottom: 12px;">
+      <div class="menu-item-card">
+        <div class="menu-item-top"><h3>Rule 1: Soak &amp; Drain</h3></div>
+        <p>Always soak lentils/beans 2–8 hours and discard soaking water before cooking to remove gas-forming compounds.</p>
+      </div>
+      <div class="menu-item-card gold-accent">
+        <div class="menu-item-top"><h3>Rule 2: Healthy Oil Swap</h3></div>
+        <p>Replace refined seed oils with pure Desi Ghee or Extra Virgin Olive Oil to nourish your gut lining.</p>
+      </div>
+      <div class="menu-item-card">
+        <div class="menu-item-top"><h3>Rule 3: 1 Probiotic Daily</h3></div>
+        <p>Include 1 bowl of fresh dahi/curd, kefir, or Greek yogurt with lunch to double nutrient absorption.</p>
+      </div>
+      <div class="menu-item-card berry-accent">
+        <div class="menu-item-top"><h3>Rule 4: Sweet Without Sugar</h3></div>
+        <p>Use dates, ripe bananas, cardamom, and raw cacao for shakes, ice cream, breads, and cakes.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 14pt; margin-bottom: 4px;">30-Day Weekly Progression</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Primary Goal</th>
+          <th>Sample Daily Menu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Week 1</strong></td>
+          <td>Gut Reset &amp; Bloating Relief</td>
+          <td>Ginger-Fennel Elixir • Savory Chilla • Comfort Khichdi • Banana Nice Cream • Mung Stew</td>
+        </tr>
+        <tr>
+          <td><strong>Week 2</strong></td>
+          <td>Appetite &amp; Clean Calories (+300 kcal)</td>
+          <td>Overnight Oats • Coconut Dal Bowl • Date Peanut Butter Balls • Banana Bread • Paneer Plate</td>
+        </tr>
+        <tr>
+          <td><strong>Week 3</strong></td>
+          <td>Protein &amp; Healthy Fats (+500 kcal)</td>
+          <td>Choco-Date Shake • Sourdough Egg Toast • Quinoa Bowl • Almond-Date Cake • Curd Rice</td>
+        </tr>
+        <tr>
+          <td><strong>Week 4</strong></td>
+          <td>Sustainable Routine</td>
+          <td>Mix &amp; match your favorite 2,000–2,300 kcal daily combinations + weekly sweet treats</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
