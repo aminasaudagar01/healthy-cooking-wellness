@@ -29,7 +29,7 @@
         <a href="cookbook.html" class="active">Cookbook</a>
       </nav>
       <div class="nav-tools">
-        <a href="#pricing" class="btn btn-sm btn-gold">Choose Package</a>
+        <a href="#checkout" class="btn btn-sm btn-gold">Buy Cookbook — <span data-cookbook-price>₹599</span></a>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -48,13 +48,13 @@
             healthy Indian namkeen, naturally sweetened desserts, and 7-day &amp; 30-day meal planners.
           </p>
           <div class="hero-actions">
-            <a href="#pricing" class="btn btn-lg btn-primary">Buy Now — From ₹399</a>
-            <a href="#whats-inside" class="btn btn-lg btn-outline">See All 15 Chapters</a>
+            <a href="#checkout" class="btn btn-lg btn-primary">Buy Complete Cookbook — <span data-cookbook-price>₹599</span></a>
+            <a href="#whats-inside" class="btn btn-lg btn-outline">See What's Inside</a>
           </div>
           <div class="hero-badges">
-            <span class="hero-badge">📖 15 Structured Chapters</span>
+            <span class="hero-badge">📖 <span data-recipe-count>17</span> Unique Recipes • Max 50 Pages</span>
             <span class="hero-badge">⚖️ Metric + US Cups/°F</span>
-            <span class="hero-badge">🔒 Secure Post-Payment Delivery</span>
+            <span class="hero-badge">🔒 Instant Post-Payment Delivery</span>
           </div>
         </div>
 
@@ -96,54 +96,34 @@
       </div>
     </section>
 
-    <!-- Transparent Pricing -->
-    <section class="section section-beige" id="pricing">
+    <!-- ONE Complete Cookbook Offer & Checkout -->
+    <section class="section section-beige" id="checkout">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Transparent Pricing</span>
-          <h2>Choose Your Digital Edition</h2>
-          <p>Clear, honest pricing with zero fake countdowns or inflated discounts. International USD/GBP/CAD/AUD pricing can be enabled when your multi-currency gateway is connected.</p>
+          <span class="eyebrow">One Complete Digital Edition</span>
+          <h2>Get THE WHOLESOME TABLE COOKBOOK</h2>
+          <p>Every recipe, meal planner, grocery list, and substitution guide in one concise, professionally designed PDF (under 50 pages). No confusing tiers—just one complete cookbook.</p>
         </div>
 
-        <div class="pricing-grid">
-          <div class="price-card">
-            <h3>Basic Digital Cookbook</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">Core PDF recipe collection for everyday cooking.</p>
-            <div class="price-tag">₹399</div>
-            <ul class="price-list">
-              <li>✅ All <span data-recipe-count>50</span> Indian &amp; Global Recipes (PDF)</li>
-              <li>✅ Metric &amp; US Customary Measurements</li>
-              <li>✅ Dietary Labels, Allergens &amp; Storage Notes</li>
-              <li>✅ Post-Payment Download Access</li>
+        <div style="max-width: 560px; margin: 0 auto;">
+          <div class="price-card featured" style="text-align: center;">
+            <span class="eyebrow" style="margin-bottom:4px;">Complete Edition • All <span data-recipe-count>17</span> Unique Recipes</span>
+            <h3>THE WHOLESOME TABLE COOKBOOK</h3>
+            <p style="font-size:0.94rem; color:var(--muted);">Delicious Everyday Recipes for Healthy Living – From Indian Classics to Global Favorites.</p>
+            <div class="price-tag" data-cookbook-price>₹599</div>
+            <ul class="price-list" style="text-align: left;">
+              <li>✅ All <span data-recipe-count>17</span> Unique Indian &amp; Global Recipes (100% Unique Photos)</li>
+              <li>✅ Healthy Indian Namkeen, Baked Snacks &amp; Naturally Sweetened Desserts</li>
+              <li>✅ Complete Ingredients (Metric &amp; US Cups/°F), Steps &amp; Nutrition Estimates</li>
+              <li>✅ 7-Day Meal Planner, Dual Grocery Lists &amp; Substitution Guide</li>
+              <li>✅ Instant Private PDF Delivery After Confirmed Payment</li>
             </ul>
-            <button type="button" class="btn btn-outline" data-buy-pkg="basic">Buy Basic Edition — ₹399</button>
-          </div>
-
-          <div class="price-card featured">
-            <span class="eyebrow" style="margin-bottom:4px;">Recommended</span>
-            <h3>Complete Digital Cookbook</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">Full 15-chapter cookbook plus meal planners &amp; shopping lists.</p>
-            <div class="price-tag">₹599</div>
-            <ul class="price-list">
-              <li>✅ Everything in Basic Digital Cookbook</li>
-              <li>✅ 7-Day &amp; 30-Day Meal Planners (Ch 10–11)</li>
-              <li>✅ India &amp; International Grocery Lists (Ch 12)</li>
-              <li>✅ Healthy Ingredient Substitution Guide (Ch 13)</li>
-            </ul>
-            <button type="button" class="btn btn-primary" data-buy-pkg="complete">Buy Complete Edition — ₹599</button>
-          </div>
-
-          <div class="price-card">
-            <h3>Premium Cookbook Bundle</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">Complete edition plus printable kitchen reference sheets.</p>
-            <div class="price-tag">₹899</div>
-            <ul class="price-list">
-              <li>✅ Everything in Complete Digital Cookbook</li>
-              <li>✅ Printable Metric-to-US Conversion Chart</li>
-              <li>✅ Printable Weekly Fridge Meal-Prep Planner</li>
-              <li>✅ Priority Email Support for Recipe Questions</li>
-            </ul>
-            <button type="button" class="btn btn-gold" data-buy-pkg="premium">Buy Premium Bundle — ₹899</button>
+            <button type="button" class="btn btn-lg btn-primary" data-buy-cookbook style="width:100%;">
+              Buy Complete Cookbook — <span data-cookbook-price>₹599</span>
+            </button>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:12px;">
+              Secure checkout supports Indian &amp; international payment methods once configured in <code>js/config.js</code>.
+            </p>
           </div>
         </div>
       </div>

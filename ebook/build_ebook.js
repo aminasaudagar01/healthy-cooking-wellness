@@ -14,6 +14,16 @@ for (const file of ["js/recipes-indian.js", "js/recipes-global.js", "js/recipes-
 const recipes = context.window.WHOLESOME_RECIPES;
 const mealPlans = context.window.MEAL_PLANS;
 
+// Verify zero duplicate recipes & zero duplicate images
+const idSet = new Set();
+const imgSet = new Set();
+for (const r of recipes) {
+  if (idSet.has(r.id)) throw new Error("Duplicate recipe id: " + r.id);
+  if (imgSet.has(r.image)) throw new Error("Duplicate recipe image: " + r.image);
+  idSet.add(r.id);
+  imgSet.add(r.image);
+}
+
 const esc = (s) =>
   String(s || "")
     .replace(/&/g, "&amp;")
@@ -21,65 +31,66 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-function renderRecipeBlock(r) {
+function renderRecipePage(r, sectionLabel) {
   return `
-    <article class="recipe-entry">
-      <div class="recipe-entry-header">
-        <div class="recipe-entry-meta-col">
-          <div class="pill-row">
-            <span class="pill">${esc(r.cuisine)}</span>
-            <span class="pill">${esc(r.difficulty)}</span>
-            ${(r.dietary || []).slice(0, 3).map((d) => `<span class="pill soft">${esc(d)}</span>`).join("")}
+    <section class="page-break">
+      <div class="section-kicker">${esc(sectionLabel)}</div>
+      <article class="recipe-page-card">
+        <div class="recipe-entry-header">
+          <div>
+            <div class="pill-row">
+              <span class="pill">${esc(r.cuisine)}</span>
+              <span class="pill">${esc(r.difficulty)}</span>
+              ${(r.dietary || []).slice(0, 3).map((d) => `<span class="pill soft">${esc(d)}</span>`).join("")}
+            </div>
+            <h3>${esc(r.title)}</h3>
+            <p class="recipe-intro">${esc(r.intro)}</p>
+            <div class="quick-stats">
+              <span><strong>Prep:</strong> ${esc(r.prepTime)}</span>
+              <span><strong>Cook:</strong> ${esc(r.cookTime)}</span>
+              <span><strong>Servings:</strong> ${esc(r.servings)}</span>
+            </div>
           </div>
-          <h3>${esc(r.title)}</h3>
-          <p class="recipe-intro">${esc(r.intro)}</p>
-          <div class="quick-stats">
-            <span><strong>Prep:</strong> ${esc(r.prepTime)}</span>
-            <span><strong>Cook:</strong> ${esc(r.cookTime)}</span>
-            <span><strong>Servings:</strong> ${esc(r.servings)}</span>
+          <div class="recipe-entry-img">
+            <img src="../${esc(r.image)}" alt="${esc(r.title)}" />
           </div>
         </div>
-        <div class="recipe-entry-img">
-          <img src="../${esc(r.image)}" alt="${esc(r.title)}" />
-        </div>
-      </div>
 
-      <div class="recipe-entry-body">
-        <div class="ing-col">
-          <h4>Ingredients</h4>
-          <ul>${(r.ingredients || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-          <div class="nutrition-box">
-            <strong>Approximate Nutrition (per serving):</strong><br/>
-            Calories: ${esc(r.nutrition.calories)} | Protein: ${esc(r.nutrition.protein)} | Carbs: ${esc(r.nutrition.carbs)} | Fat: ${esc(r.nutrition.fat)} | Fiber: ${esc(r.nutrition.fiber)}
+        <div class="recipe-entry-body">
+          <div>
+            <h4>Ingredients</h4>
+            <ul>${(r.ingredients || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+            <div class="nutrition-box">
+              <strong>Approximate Nutrition (Per Serving):</strong><br/>
+              Calories: ${esc(r.nutrition.calories)}<br/>
+              Protein: ${esc(r.nutrition.protein)} • Carbs: ${esc(r.nutrition.carbs)}<br/>
+              Fat: ${esc(r.nutrition.fat)} • Fiber: ${esc(r.nutrition.fiber)}
+            </div>
+          </div>
+          <div>
+            <h4>Step-by-Step Instructions</h4>
+            <ol>${(r.instructions || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+            <div class="notes-box">
+              <p><strong>Cooking Tip:</strong> ${esc(r.tips)}</p>
+              <p><strong>Substitutions:</strong> ${esc(r.substitutions)}</p>
+              <p><strong>Storage:</strong> ${esc(r.storage)}</p>
+              <p><strong>Allergens:</strong> ${esc((r.allergens || ["None"]).join(", "))}</p>
+            </div>
           </div>
         </div>
-        <div class="inst-col">
-          <h4>Step-by-Step Instructions</h4>
-          <ol>${(r.instructions || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-          <div class="notes-box">
-            <p><strong>Cooking Tip:</strong> ${esc(r.tips)}</p>
-            <p><strong>Substitutions:</strong> ${esc(r.substitutions)}</p>
-            <p><strong>Storage:</strong> ${esc(r.storage)}</p>
-            <p><strong>Allergens:</strong> ${esc((r.allergens || ["None"]).join(", "))}</p>
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
+    </section>
   `;
 }
 
-const byCat = (catId) => recipes.filter((r) => r.category === catId || (r.categories && r.categories.includes(catId)));
-const uniqueByIds = (list, seen) => list.filter((r) => !seen.has(r.id) && seen.add(r.id));
-
-const seen = new Set();
-const ch2 = uniqueByIds(byCat("healthy-breakfast"), seen);
-const ch3 = uniqueByIds(recipes.filter((r) => r.cuisine === "Indian" && r.category !== "indian-namkeen" && r.category !== "desserts" && r.category !== "smoothies-drinks"), seen);
-const ch4 = uniqueByIds(recipes.filter((r) => r.cuisine !== "Indian" && r.category !== "baked-roasted-snacks" && r.category !== "desserts" && r.category !== "smoothies-drinks"), seen);
-const ch5 = uniqueByIds(byCat("protein-rich"), new Set()).slice(0, 6);
-const ch6 = uniqueByIds(byCat("indian-namkeen"), seen);
-const ch7 = uniqueByIds(byCat("baked-roasted-snacks"), seen);
-const ch8 = uniqueByIds(byCat("desserts"), seen);
-const ch9 = uniqueByIds(byCat("smoothies-drinks"), seen);
+// Group 17 unique recipes cleanly without any duplication
+const sections = [
+  { id: "sec-indian-breakfast", label: "Indian Breakfasts & Morning Classics", items: recipes.filter((r) => ["vegetable-poha", "moong-dal-chilla", "ragi-dosa"].includes(r.id)) },
+  { id: "sec-indian-meals", label: "Traditional Indian & Protein-Rich Meals", items: recipes.filter((r) => ["millet-khichdi", "rajma-brown-rice"].includes(r.id)) },
+  { id: "sec-indian-namkeen", label: "Healthy Indian Namkeen & Baked Snacks", items: recipes.filter((r) => ["roasted-makhana-mathri", "healthy-dhokla", "baked-vegetable-samosa"].includes(r.id)) },
+  { id: "sec-global-meals", label: "Global Healthy & Protein-Rich Meals", items: recipes.filter((r) => ["banana-cardamom-smoothie-toast", "mediterranean-chickpea-quinoa", "mediterranean-lentil-soup", "whole-wheat-pasta", "herb-baked-salmon"].includes(r.id)) },
+  { id: "sec-sweets-snacks", label: "Naturally Sweetened Desserts, Smoothies & Homemade Treats", items: recipes.filter((r) => ["nut-seed-energy-bites", "dates-nuts-ladoo", "berry-nice-cream-choco-shake", "banana-walnut-bread-brownies"].includes(r.id)) }
+];
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -92,9 +103,9 @@ const html = `<!DOCTYPE html>
   <style>
     @page {
       size: A4;
-      margin: 15mm 14mm 18mm 14mm;
+      margin: 15mm 14mm 17mm 14mm;
       @bottom-center {
-        content: "THE WHOLESOME TABLE COOKBOOK  •  Page " counter(page);
+        content: "THE WHOLESOME TABLE COOKBOOK  •  Healthy Food • Happy Living  •  Page " counter(page);
         font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 8.5pt;
         color: #5C635A;
@@ -120,11 +131,7 @@ const html = `<!DOCTYPE html>
       line-height: 1.55;
       background: #fff;
     }
-    h1, h2, h3, h4 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      color: var(--forest);
-      line-height: 1.18;
-    }
+    h1, h2, h3, h4 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--forest); line-height: 1.18; }
     .page-break { page-break-before: always; break-before: page; }
 
     /* Cover */
@@ -171,35 +178,8 @@ const html = `<!DOCTYPE html>
       box-shadow: 0 16px 36px rgba(41, 63, 48, 0.16);
     }
     .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .cover-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      font-size: 9.5pt;
-      color: var(--forest);
-      font-weight: 600;
-    }
+    .cover-footer { border-top: 1px solid var(--border); padding-top: 12px; font-size: 9.5pt; color: var(--forest); font-weight: 600; }
 
-    /* TOC */
-    .toc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 20px;
-      margin-top: 14px;
-    }
-    .toc-item {
-      display: block;
-      text-decoration: none;
-      color: var(--charcoal);
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--olive);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 9.5pt;
-      font-weight: 600;
-    }
-
-    /* Chapter Divider */
     .chapter-head {
       background: var(--cream);
       border: 1px solid var(--border);
@@ -220,72 +200,81 @@ const html = `<!DOCTYPE html>
     .chapter-head h2 { font-size: 22pt; margin-bottom: 4px; }
     .chapter-head p { font-size: 9.6pt; color: var(--muted); }
 
-    /* Recipe Entry */
-    .recipe-entry {
+    .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-bottom: 18px; }
+    .toc-item {
+      display: block;
+      text-decoration: none;
+      color: var(--charcoal);
+      background: var(--cream);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-left: 4px solid var(--olive);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 9.5pt;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--olive);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 5px;
       margin-bottom: 14px;
-      page-break-inside: avoid;
-      break-inside: avoid;
+    }
+    .recipe-page-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
       background: #fff;
     }
     .recipe-entry-header {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 14px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .recipe-entry-img {
-      height: 125px;
-      border-radius: 10px;
+      height: 195px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 2px solid var(--beige);
+      border: 3px solid var(--beige);
     }
     .recipe-entry-img img { width: 100%; height: 100%; object-fit: cover; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
-    .pill {
-      font-size: 7.5pt;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--forest);
-      color: #fff;
-    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+    .pill { font-size: 7.8pt; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--forest); color: #fff; }
     .pill.soft { background: #edf1e7; color: var(--olive); }
-    .recipe-entry h3 { font-size: 15pt; margin-bottom: 4px; }
-    .recipe-intro { font-size: 9pt; color: var(--muted); margin-bottom: 6px; }
-    .quick-stats { display: flex; gap: 14px; font-size: 8.5pt; color: var(--forest); }
+    .recipe-page-card h3 { font-size: 20pt; margin-bottom: 6px; }
+    .recipe-intro { font-size: 9.8pt; color: var(--muted); margin-bottom: 10px; }
+    .quick-stats { display: flex; gap: 16px; font-size: 9.2pt; color: var(--forest); }
 
-    .recipe-entry-body {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 16px;
-    }
-    .recipe-entry-body h4 { font-size: 11.5pt; margin-bottom: 5px; color: var(--olive); }
+    .recipe-entry-body { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 18px; }
+    .recipe-entry-body h4 { font-size: 13.5pt; margin-bottom: 7px; color: var(--olive); }
     .recipe-entry-body ul, .recipe-entry-body ol {
-      padding-left: 16px;
-      font-size: 8.7pt;
+      padding-left: 18px;
+      font-size: 9.4pt;
       display: grid;
-      gap: 3px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
     .nutrition-box, .notes-box {
       background: var(--cream);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 8.2pt;
-      line-height: 1.45;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 8.8pt;
+      line-height: 1.5;
     }
-    .notes-box p { margin-bottom: 3px; }
+    .notes-box p { margin-bottom: 4px; }
     .notes-box p:last-child { margin-bottom: 0; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 8px; }
-    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: var(--forest); color: var(--beige); }
     tr:nth-child(even) td { background: var(--cream); }
 
@@ -295,7 +284,7 @@ const html = `<!DOCTYPE html>
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      font-size: 9.4pt;
+      font-size: 9.5pt;
     }
     .info-panel h3 { font-size: 14pt; margin-bottom: 6px; }
     .info-panel ul { padding-left: 18px; display: grid; gap: 5px; }
@@ -303,7 +292,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 
-  <!-- COVER -->
+  <!-- PAGE 1: COVER -->
   <section class="cover">
     <div>
       <div class="brand-mark">THE WHOLESOME TABLE</div>
@@ -315,117 +304,56 @@ const html = `<!DOCTYPE html>
     </div>
     <div>
       <p style="font-size:10.5pt; color:var(--charcoal); margin-bottom:10px;">
-        <strong>${recipes.length} Complete Everyday Recipes</strong> • Metric &amp; US Customary Measurements • 7-Day &amp; 30-Day Meal Planners
+        <strong>${recipes.length} Complete Unique Recipes</strong> • Metric &amp; US Customary Measurements • Practical Meal-Planning Guide
       </p>
-      <div class="cover-footer">Healthy Food. Happy Living. • www.thewholesometable</div>
+      <div class="cover-footer">Healthy Food • Happy Living</div>
     </div>
   </section>
 
-  <!-- TABLE OF CONTENTS -->
+  <!-- PAGE 2: TABLE OF CONTENTS & BASICS -->
   <section class="page-break">
     <div class="chapter-head">
-      <span class="chapter-num">Contents</span>
-      <h2>Table of Chapters</h2>
-      <p>Click any chapter below to jump directly to its recipes, meal planners, and kitchen guides.</p>
+      <span class="chapter-num">Contents &amp; Kitchen Basics</span>
+      <h2>Table of Contents</h2>
+      <p>Every recipe in this edition is unique, practical, and paired with its own photograph.</p>
     </div>
+
     <div class="toc-grid">
-      <a class="toc-item" href="#ch1">Chapter 1: Introduction to Healthy Everyday Cooking</a>
-      <a class="toc-item" href="#ch2">Chapter 2: Healthy Breakfast &amp; Morning Meals</a>
-      <a class="toc-item" href="#ch3">Chapter 3: Indian Traditional Healthy Recipes</a>
-      <a class="toc-item" href="#ch4">Chapter 4: Global Healthy Meals</a>
-      <a class="toc-item" href="#ch5">Chapter 5: Protein-Rich &amp; Balanced Meals</a>
-      <a class="toc-item" href="#ch6">Chapter 6: Healthy Indian Namkeen &amp; Snacks</a>
-      <a class="toc-item" href="#ch7">Chapter 7: Baked &amp; Roasted Snacks</a>
-      <a class="toc-item" href="#ch8">Chapter 8: Naturally Sweetened Desserts</a>
-      <a class="toc-item" href="#ch9">Chapter 9: Healthy Smoothies &amp; Drinks</a>
-      <a class="toc-item" href="#ch10">Chapter 10: 7-Day Healthy Meal Planner</a>
-      <a class="toc-item" href="#ch11">Chapter 11: 30-Day Meal Planner</a>
-      <a class="toc-item" href="#ch12">Chapter 12: Grocery Shopping Lists</a>
-      <a class="toc-item" href="#ch13">Chapter 13: Healthy Ingredient Substitution Guide</a>
-      <a class="toc-item" href="#ch14">Chapter 14: Healthy Cooking Tips</a>
-      <a class="toc-item" href="#ch15">Chapter 15: Conclusion &amp; Health Disclaimer</a>
+      <a class="toc-item" href="#sec-indian-breakfast">1. Indian Breakfasts &amp; Morning Classics (3 Recipes)</a>
+      <a class="toc-item" href="#sec-indian-meals">2. Traditional Indian &amp; Protein-Rich Meals (2 Recipes)</a>
+      <a class="toc-item" href="#sec-indian-namkeen">3. Healthy Indian Namkeen &amp; Baked Snacks (3 Recipes)</a>
+      <a class="toc-item" href="#sec-global-meals">4. Global Healthy &amp; Protein-Rich Meals (5 Recipes)</a>
+      <a class="toc-item" href="#sec-sweets-snacks">5. Naturally Sweetened Desserts &amp; Treats (4 Recipes)</a>
+      <a class="toc-item" href="#sec-meal-plan">6. 7-Day Meal Plan, Grocery Lists &amp; Swaps</a>
+    </div>
+
+    <div class="recipe-entry-header" style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--cream);">
+      <div>
+        <h3 style="font-size: 16pt;">Healthy Cooking Basics &amp; Measurements</h3>
+        <p style="font-size: 9.2pt; color: var(--muted); margin-bottom: 8px;">
+          All recipes list metric (g, ml, °C) and US customary (cups, tbsp, °F) equivalents:
+          240 ml = 1 cup • 15 ml = 1 tbsp • 175°C = 350°F • 200°C = 400°F.
+        </p>
+        <p style="font-size: 9.2pt; color: var(--forest);">
+          <strong>International Swaps:</strong> Capsicum = Bell Pepper • Coriander = Cilantro • Courgette = Zucchini • Dahi = Plain Greek Yogurt.
+        </p>
+      </div>
+      <div class="recipe-entry-img" style="height: 155px;">
+        <img src="../assets/chapter_pantry.jpg" alt="Healthy Cooking Spices, Oils and Pantry Staples" />
+      </div>
     </div>
   </section>
 
-  <!-- CHAPTER 1 -->
-  <section class="page-break" id="ch1">
+  <!-- RECIPE PAGES (1 UNIQUE RECIPE PER PAGE) -->
+  ${sections.map((sec) => sec.items.map((r, idx) => `<div ${idx === 0 ? `id="${sec.id}"` : ""}>${renderRecipePage(r, sec.label)}</div>`).join("")).join("")}
+
+  <!-- PRACTICAL 7-DAY MEAL PLAN -->
+  <section class="page-break" id="sec-meal-plan">
     <div class="chapter-head">
-      <span class="chapter-num">Chapter 1</span>
-      <h2>Introduction to Healthy Everyday Cooking</h2>
-      <p>Delicious, practical, affordable homemade food designed for both Indian and international kitchens.</p>
+      <span class="chapter-num">Practical Planning</span>
+      <h2>7-Day Everyday Meal-Planning Guide</h2>
+      <p>A balanced weekly rotation combining Indian classics and global favorites.</p>
     </div>
-    <div class="info-panel">
-      <h3>Our Philosophy</h3>
-      <p>Healthy cooking should be delicious, practical, affordable, enjoyable, and suitable for everyday life. Rather than strict rules or extreme diets, this cookbook pairs comforting Indian traditions with modern international favorites—using clear metric (g, ml, °C) and US customary (cups, tbsp, °F) measurements.</p>
-    </div>
-    <div class="info-panel">
-      <h3>Quick Measurement Reference</h3>
-      <table>
-        <thead><tr><th>Metric</th><th>US Customary</th><th>Oven Temperature</th></tr></thead>
-        <tbody>
-          <tr><td>240 ml / 15 ml / 5 ml</td><td>1 cup / 1 tbsp / 1 tsp</td><td>175°C = 350°F (Moderate)</td></tr>
-          <tr><td>100 g flour (approx.)</td><td>3/4 to 1 cup (varies by flour)</td><td>190°C = 375°F (Moderately Hot)</td></tr>
-          <tr><td>200 g cooked legumes</td><td>approx. 1.25 cups</td><td>200°C–220°C = 400°F–425°F (Roasting)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- CHAPTER 2 -->
-  <section class="page-break" id="ch2">
-    <div class="chapter-head"><span class="chapter-num">Chapter 2</span><h2>Healthy Breakfast &amp; Morning Meals</h2><p>Nourishing Indian and global breakfasts to start the day well.</p></div>
-    ${ch2.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 3 -->
-  <section class="page-break" id="ch3">
-    <div class="chapter-head"><span class="chapter-num">Chapter 3</span><h2>Indian Traditional Healthy Recipes</h2><p>Wholesome homestyle Indian dals, khichdi, curries, and multigrain flatbreads.</p></div>
-    ${ch3.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 4 -->
-  <section class="page-break" id="ch4">
-    <div class="chapter-head"><span class="chapter-num">Chapter 4</span><h2>Global Healthy Meals</h2><p>Mediterranean salads, quinoa bowls, whole-wheat pasta, wraps, soups, and baked fish.</p></div>
-    ${ch4.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 5 -->
-  <section class="page-break" id="ch5">
-    <div class="chapter-head"><span class="chapter-num">Chapter 5</span><h2>Protein-Rich &amp; Balanced Meals</h2><p>Highlighted vegetarian and non-vegetarian recipes rich in everyday protein sources.</p></div>
-    ${ch5.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 6 -->
-  <section class="page-break" id="ch6">
-    <div class="chapter-head"><span class="chapter-num">Chapter 6</span><h2>Healthy Indian Namkeen &amp; Snacks</h2><p>Crisp roasted and baked tea-time Indian snacks made with minimal oil.</p></div>
-    ${ch6.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 7 -->
-  <section class="page-break" id="ch7">
-    <div class="chapter-head"><span class="chapter-num">Chapter 7</span><h2>Baked &amp; Roasted Snacks</h2><p>Homemade hummus, crispy wedges, seeded crackers, and no-bake energy bites.</p></div>
-    ${ch7.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 8 -->
-  <section class="page-break" id="ch8">
-    <div class="chapter-head"><span class="chapter-num">Chapter 8</span><h2>Naturally Sweetened Desserts</h2><p>No-added-sugar and naturally sweetened treats made with dates, bananas, fruit, nuts, and cacao.</p></div>
-    <div class="info-panel">
-      <h3>Healthy Sweets Policy</h3>
-      <p>Recipes in this chapter are labeled either <strong>No Added Sugar</strong> (sweetened only with whole fruits or dates) or <strong>Naturally Sweetened</strong> (using small measured amounts of pure maple syrup, honey, or jaggery). Please note that dates, honey, maple syrup, and fruit naturally contain sugars and are best enjoyed in balanced portions.</p>
-    </div>
-    ${ch8.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 9 -->
-  <section class="page-break" id="ch9">
-    <div class="chapter-head"><span class="chapter-num">Chapter 9</span><h2>Healthy Smoothies &amp; Drinks</h2><p>Probiotic lassi, spiced chaas, berry bowls, and nourishing smoothies.</p></div>
-    ${ch9.map(renderRecipeBlock).join("")}
-  </section>
-
-  <!-- CHAPTER 10 -->
-  <section class="page-break" id="ch10">
-    <div class="chapter-head"><span class="chapter-num">Chapter 10</span><h2>7-Day Healthy Meal Planner</h2><p>A balanced weekly rotation combining Indian classics and global favorites.</p></div>
     <table>
       <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Evening Snack</th><th>Dinner</th></tr></thead>
       <tbody>
@@ -434,20 +362,13 @@ const html = `<!DOCTYPE html>
     </table>
   </section>
 
-  <!-- CHAPTER 11 -->
-  <section class="page-break" id="ch11">
-    <div class="chapter-head"><span class="chapter-num">Chapter 11</span><h2>30-Day Meal Planner</h2><p>Four-week framework for effortless family variety and home cooking rhythm.</p></div>
-    <table>
-      <thead><tr><th>Week</th><th>Focus</th><th>Featured Dishes</th></tr></thead>
-      <tbody>
-        ${mealPlans.thirtyDaySummary.map((r) => `<tr><td><strong>${esc(r.week)}</strong></td><td>${esc(r.focus)}</td><td>${esc(r.highlights)}</td></tr>`).join("")}
-      </tbody>
-    </table>
-  </section>
-
-  <!-- CHAPTER 12 -->
-  <section class="page-break" id="ch12">
-    <div class="chapter-head"><span class="chapter-num">Chapter 12</span><h2>Grocery Shopping Lists</h2><p>Organized pantry checklists for Indian and international kitchens.</p></div>
+  <!-- GROCERY LISTS & SUBSTITUTIONS -->
+  <section class="page-break">
+    <div class="chapter-head">
+      <span class="chapter-num">Pantry &amp; Shopping</span>
+      <h2>Grocery Shopping Lists &amp; Swaps</h2>
+      <p>Organized checklists for Indian and international kitchens.</p>
+    </div>
     <div class="info-panel">
       <h3>🇮🇳 Indian Kitchen Pantry List</h3>
       <ul>${mealPlans.groceryList.indian.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
@@ -458,43 +379,35 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- CHAPTER 13 -->
-  <section class="page-break" id="ch13">
-    <div class="chapter-head"><span class="chapter-num">Chapter 13</span><h2>Healthy Ingredient Substitution Guide</h2><p>Cross-cultural kitchen equivalents for home cooks worldwide.</p></div>
-    <table>
-      <thead><tr><th>Indian Ingredient</th><th>Western / International Equivalent</th><th>Best Use</th></tr></thead>
-      <tbody>
-        <tr><td>Capsicum / Shimla Mirch</td><td>Bell Pepper</td><td>Chillas, stir-fries, salads, wraps</td></tr>
-        <tr><td>Fresh Coriander (Dhaniya)</td><td>Cilantro</td><td>Garnishes, chutneys, bowls, curries</td></tr>
-        <tr><td>Baingan</td><td>Aubergine / Eggplant</td><td>Baingan Bharta, roasted veggie trays</td></tr>
-        <tr><td>Tori / Lauki (or Zucchini)</td><td>Courgette / Zucchini</td><td>Soups, roasted bowls, pasta</td></tr>
-        <tr><td>Dahi (Plain Curd)</td><td>Plain Greek Yogurt / Kefir</td><td>Parfaits, lassi, chaas, marinades</td></tr>
-        <tr><td>Paneer</td><td>Extra-Firm Tofu or Halloumi / Feta</td><td>Palak Paneer, tikka bowls, salads</td></tr>
-        <tr><td>Malai</td><td>Fresh Cream / Heavy Cream (lightened with yogurt)</td><td>Rich gravies, desserts</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- CHAPTER 14 & 15 -->
-  <section class="page-break" id="ch14">
-    <div class="chapter-head"><span class="chapter-num">Chapter 14</span><h2>Healthy Cooking Tips</h2><p>Everyday habits for flavorful, balanced home meals.</p></div>
-    <div class="info-panel">
-      <ul>
-        <li><strong>Gentle Cooking Methods:</strong> Favor steaming, oven-baking, and light pan-roasting over deep-frying.</li>
-        <li><strong>High-Fiber Choices:</strong> Incorporate whole grains (oats, millet, brown rice, quinoa), lentils, and vegetables daily.</li>
-        <li><strong>Portion &amp; Sugar Awareness:</strong> Enjoy naturally sweetened treats mindfully; natural sugars in dates and honey still contribute calories.</li>
-        <li><strong>Smart Meal Prep:</strong> Batch-roast chickpeas or makhana on Sundays for quick weekday snacks.</li>
-      </ul>
-    </div>
-
-    <div class="chapter-head" id="ch15" style="margin-top: 20px;">
-      <span class="chapter-num">Chapter 15</span>
-      <h2>Conclusion &amp; Health Disclaimer</h2>
+  <!-- CLOSING PAGE & DISCLAIMER -->
+  <section class="page-break">
+    <div class="chapter-head">
+      <span class="chapter-num">Closing Notes</span>
+      <h2>Healthy Sweets Policy, Final Tips &amp; Disclaimer</h2>
       <p>Thank you for cooking with THE WHOLESOME TABLE.</p>
     </div>
+
+    <div class="recipe-entry-header" style="border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--cream);">
+      <div>
+        <h3 style="font-size: 16pt;">Healthy Food • Happy Living</h3>
+        <p style="font-size: 9.4pt; color: var(--charcoal); margin-bottom: 8px;">
+          We hope these ${recipes.length} unique recipes inspire nourishing, joyful home cooking for your family.
+          Favor gentle cooking methods (steaming, roasting, light sautéing), batch-prep roasted snacks, and enjoy naturally sweetened treats mindfully.
+        </p>
+      </div>
+      <div class="recipe-entry-img" style="height: 170px;">
+        <img src="../assets/avatar.jpg" alt="The Wholesome Table Kitchen Host" />
+      </div>
+    </div>
+
     <div class="info-panel">
-      <p style="margin-bottom: 10px;">We hope these ${recipes.length} everyday recipes bring warmth, variety, and joy to your family table—whether you are preparing Masala Makhana in Mumbai, Quinoa Bowls in London, or Banana Oat Cookies in Toronto.</p>
-      <p style="font-size:8.6pt; color:var(--muted);"><strong>Health &amp; Nutrition Disclaimer:</strong> All recipes, meal planners, and approximate nutrition values in this cookbook are provided for general educational and home-cooking inspiration only. They do not constitute medical advice, diagnosis, or treatment. Nutrition figures are approximate estimates calculated from standard ingredient quantities and may vary by brand and portion size. Consult a qualified healthcare professional or registered dietitian regarding specific health conditions or allergies.</p>
+      <h3>Healthy Sweets Policy</h3>
+      <p>Recipes labeled <strong>No Added Sugar</strong> use whole dates, ripe bananas, or fruit without cane sugar. Note that naturally occurring sugars are still present in fruits, dates, honey, and maple syrup.</p>
+    </div>
+
+    <div class="info-panel">
+      <h3>Health &amp; Nutrition Disclaimer</h3>
+      <p style="font-size:8.8pt; color:var(--muted);">All recipes, meal plans, and approximate nutrition values in this cookbook are provided for general educational and home-cooking inspiration only. They do not constitute medical advice, diagnosis, or treatment. Nutrition figures are approximate estimates based on standard ingredient quantities and may vary by brand and portion size. Consult a qualified healthcare professional or registered dietitian regarding specific medical conditions or food allergies.</p>
     </div>
   </section>
 
@@ -502,4 +415,4 @@ const html = `<!DOCTYPE html>
 </html>`;
 
 fs.writeFileSync(path.join(__dirname, "the-wholesome-table-cookbook.html"), html, "utf8");
-console.log(`Generated ebook HTML with ${recipes.length} recipes.`);
+console.log(`Generated strictly unique ebook HTML with ${recipes.length} unique recipes and ${imgSet.size} unique recipe photos.`);

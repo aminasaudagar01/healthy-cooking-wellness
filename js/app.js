@@ -321,6 +321,7 @@
               <button type="button" class="fav-btn ${isSaved ? "saved" : ""}" data-fav-id="${r.id}">
                 ${isSaved ? "♥ Saved to Favorites" : "♡ Save Recipe"}
               </button>
+              <a href="cookbook.html#checkout" class="btn btn-gold">Buy Complete Cookbook — ${product.formattedPrice}</a>
               <a href="recipes.html" class="btn btn-outline">← All Recipes</a>
             </div>
           </div>
@@ -397,10 +398,20 @@
     });
   });
 
-  // Cookbook Pricing & Honest Checkout Handling
+  // Cookbook Pricing & Single-Product Honest Checkout Handling
   const dynamicRecipeCount = document.querySelectorAll("[data-recipe-count]");
   dynamicRecipeCount.forEach((el) => {
     el.textContent = recipes.length;
+  });
+
+  const product = config.cookbookProduct || {
+    name: "THE WHOLESOME TABLE COOKBOOK",
+    formattedPrice: "₹599",
+    checkoutUrl: ""
+  };
+
+  document.querySelectorAll("[data-cookbook-price]").forEach((el) => {
+    el.textContent = product.formattedPrice;
   });
 
   const checkoutModal = document.getElementById("checkoutModal");
@@ -408,24 +419,22 @@
   const checkoutSummary = document.getElementById("checkoutSummary");
   const checkoutActionNote = document.getElementById("checkoutActionNote");
 
-  document.querySelectorAll("[data-buy-pkg]").forEach((btn) => {
+  document.querySelectorAll("[data-buy-cookbook]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const pkgKey = btn.dataset.buyPkg;
-      const pkg = config.packages && config.packages[pkgKey];
-      if (!pkg) return;
-
-      if (pkg.checkoutUrl) {
-        window.open(pkg.checkoutUrl, "_blank", "noopener,noreferrer");
+      if (product.checkoutUrl) {
+        window.open(product.checkoutUrl, "_blank", "noopener,noreferrer");
         return;
       }
 
       if (checkoutModal && checkoutSummary) {
-        checkoutSummary.textContent = `${pkg.name} — ${pkg.currencySymbol}${pkg.priceINR}`;
+        checkoutSummary.textContent = `${product.name} — ${product.formattedPrice} (One Complete Edition)`;
         if (checkoutActionNote) {
           checkoutActionNote.innerHTML =
-            "<strong>Payment Setup Pending:</strong> No live payment gateway is connected yet. To protect your paid eBook, PDF delivery is only unlocked after payment confirmation via Razorpay, Cosmofeed, Gumroad, or Stripe. Add your hosted checkout URL in <code>js/config.js</code>.";
+            "<strong>Payment Gateway Setup Required:</strong> No live payment gateway is connected yet. To protect your paid cookbook, PDF delivery is only unlocked after verified payment confirmation via Razorpay, Cosmofeed, Gumroad, or Stripe. Paste your hosted checkout URL into <code>js/config.js</code> (<code>cookbookProduct.checkoutUrl</code>).";
         }
         checkoutModal.hidden = false;
+      } else {
+        window.location.href = "cookbook.html#checkout";
       }
     });
   });
