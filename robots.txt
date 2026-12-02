@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ebook/THE_WHOLESOME_TABLE_COOKBOOK.pdf
+
+Sitemap: https://aminasaudagar01.github.io/healthy-cooking-wellness/sitemap.xml

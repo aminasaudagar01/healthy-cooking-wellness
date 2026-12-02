@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>THE WHOLESOME TABLE COOKBOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 14mm 18mm 14mm;
+      @bottom-center {
+        content: "THE WHOLESOME TABLE COOKBOOK  •  Page " counter(page);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 8.5pt;
+        color: #5C635A;
+      }
+    }
+    @page :first { @bottom-center { content: ""; } }
+    :root {
+      --cream: #F7F5ED;
+      --sage: #A8B49A;
+      --olive: #40583D;
+      --forest: #293F30;
+      --beige: #E9DFC9;
+      --gold: #C5A66A;
+      --charcoal: #292D28;
+      --muted: #5C635A;
+      --border: #DFD7C4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--charcoal);
+      font-size: 10pt;
+      line-height: 1.55;
+      background: #fff;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--forest);
+      line-height: 1.18;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* Cover */
+    .cover {
+      min-height: 258mm;
+      background: linear-gradient(170deg, var(--cream) 0%, var(--beige) 100%);
+      border: 3px double var(--gold);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .brand-mark {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--beige);
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 7px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      margin: 0 auto 14px;
+    }
+    .cover h1 { font-size: 34pt; margin-bottom: 10px; }
+    .cover-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15pt;
+      color: var(--olive);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+    .cover-photo {
+      width: 100%;
+      max-width: 440px;
+      height: 330px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 16px 36px rgba(41, 63, 48, 0.16);
+    }
+    .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 9.5pt;
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* TOC */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-top: 14px;
+    }
+    .toc-item {
+      display: block;
+      text-decoration: none;
+      color: var(--charcoal);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--olive);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 9.5pt;
+      font-weight: 600;
+    }
+
+    /* Chapter Divider */
+    .chapter-head {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .chapter-num {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--olive);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .chapter-head h2 { font-size: 22pt; margin-bottom: 4px; }
+    .chapter-head p { font-size: 9.6pt; color: var(--muted); }
+
+    /* Recipe Entry */
+    .recipe-entry {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      background: #fff;
+    }
+    .recipe-entry-header {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .recipe-entry-img {
+      height: 125px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--beige);
+    }
+    .recipe-entry-img img { width: 100%; height: 100%; object-fit: cover; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .pill {
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+    }
+    .pill.soft { background: #edf1e7; color: var(--olive); }
+    .recipe-entry h3 { font-size: 15pt; margin-bottom: 4px; }
+    .recipe-intro { font-size: 9pt; color: var(--muted); margin-bottom: 6px; }
+    .quick-stats { display: flex; gap: 14px; font-size: 8.5pt; color: var(--forest); }
+
+    .recipe-entry-body {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 16px;
+    }
+    .recipe-entry-body h4 { font-size: 11.5pt; margin-bottom: 5px; color: var(--olive); }
+    .recipe-entry-body ul, .recipe-entry-body ol {
+      padding-left: 16px;
+      font-size: 8.7pt;
+      display: grid;
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+    .nutrition-box, .notes-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 8.2pt;
+      line-height: 1.45;
+    }
+    .notes-box p { margin-bottom: 3px; }
+    .notes-box p:last-child { margin-bottom: 0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--forest); color: var(--beige); }
+    tr:nth-child(even) td { background: var(--cream); }
+
+    .info-panel {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 9.4pt;
+    }
+    .info-panel h3 { font-size: 14pt; margin-bottom: 6px; }
+    .info-panel ul { padding-left: 18px; display: grid; gap: 5px; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <section class="cover">
+    <div>
+      <div class="brand-mark">THE WHOLESOME TABLE</div>
+      <h1>THE WHOLESOME TABLE COOKBOOK</h1>
+      <p class="cover-sub">Delicious Everyday Recipes for Healthy Living – From Indian Classics to Global Favorites.</p>
+    </div>
+    <div class="cover-photo">
+      <img src="../assets/cover_wholesome_table.jpg" alt="The Wholesome Table Cookbook Cover" />
+    </div>
+    <div>
+      <p style="font-size:10.5pt; color:var(--charcoal); margin-bottom:10px;">
+        <strong>61 Complete Everyday Recipes</strong> • Metric &amp; US Customary Measurements • 7-Day &amp; 30-Day Meal Planners
+      </p>
+      <div class="cover-footer">Healthy Food. Happy Living. • www.thewholesometable</div>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="page-break">
+    <div class="chapter-head">
+      <span class="chapter-num">Contents</span>
+      <h2>Table of Chapters</h2>
+      <p>Click any chapter below to jump directly to its recipes, meal planners, and kitchen guides.</p>
+    </div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#ch1">Chapter 1: Introduction to Healthy Everyday Cooking</a>
+      <a class="toc-item" href="#ch2">Chapter 2: Healthy Breakfast &amp; Morning Meals</a>
+      <a class="toc-item" href="#ch3">Chapter 3: Indian Traditional Healthy Recipes</a>
+      <a class="toc-item" href="#ch4">Chapter 4: Global Healthy Meals</a>
+      <a class="toc-item" href="#ch5">Chapter 5: Protein-Rich &amp; Balanced Meals</a>
+      <a class="toc-item" href="#ch6">Chapter 6: Healthy Indian Namkeen &amp; Snacks</a>
+      <a class="toc-item" href="#ch7">Chapter 7: Baked &amp; Roasted Snacks</a>
+      <a class="toc-item" href="#ch8">Chapter 8: Naturally Sweetened Desserts</a>
+      <a class="toc-item" href="#ch9">Chapter 9: Healthy Smoothies &amp; Drinks</a>
+      <a class="toc-item" href="#ch10">Chapter 10: 7-Day Healthy Meal Planner</a>
+      <a class="toc-item" href="#ch11">Chapter 11: 30-Day Meal Planner</a>
+      <a class="toc-item" href="#ch12">Chapter 12: Grocery Shopping Lists</a>
+      <a class="toc-item" href="#ch13">Chapter 13: Healthy Ingredient Substitution Guide</a>
+      <a class="toc-item" href="#ch14">Chapter 14: Healthy Cooking Tips</a>
+      <a class="toc-item" href="#ch15">Chapter 15: Conclusion &amp; Health Disclaimer</a>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 -->
+  <section class="page-break" id="ch1">
+    <div class="chapter-head">
+      <span class="chapter-num">Chapter 1</span>
+      <h2>Introduction to Healthy Everyday Cooking</h2>
+      <p>Delicious, practical, affordable homemade food designed for both Indian and international kitchens.</p>
+    </div>
+    <div class="info-panel">
+      <h3>Our Philosophy</h3>
+      <p>Healthy cooking should be delicious, practical, affordable, enjoyable, and suitable for everyday life. Rather than strict rules or extreme diets, this cookbook pairs comforting Indian traditions with modern international favorites—using clear metric (g, ml, °C) and US customary (cups, tbsp, °F) measurements.</p>
+    </div>
+    <div class="info-panel">
+      <h3>Quick Measurement Reference</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>US Customary</th><th>Oven Temperature</th></tr></thead>
+        <tbody>
+          <tr><td>240 ml / 15 ml / 5 ml</td><td>1 cup / 1 tbsp / 1 tsp</td><td>175°C = 350°F (Moderate)</td></tr>
+          <tr><td>100 g flour (approx.)</td><td>3/4 to 1 cup (varies by flour)</td><td>190°C = 375°F (Moderately Hot)</td></tr>
+          <tr><td>200 g cooked legumes</td><td>approx. 1.25 cups</td><td>200°C–220°C = 400°F–425°F (Roasting)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="page-break" id="ch2">
+    <div class="chapter-head"><span class="chapter-num">Chapter 2</span><h2>Healthy Breakfast &amp; Morning Meals</h2><p>Nourishing Indian and global breakfasts to start the day well.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Dairy-Free</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Vegetable Poha</h3>
+          <p class="recipe-intro">A classic Indian breakfast made wholesome with colorful vegetables, roasted peanuts, and a bright squeeze of lemon.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Vegetable Poha" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (1.5 cups) thick flattened rice (poha)</li><li>15 ml (1 tbsp) cold-pressed groundnut or olive oil</li><li>30 g (2 tbsp) raw peanuts</li><li>1 tsp mustard seeds &amp; 8 fresh curry leaves</li><li>1 medium onion, finely chopped (75 g / 1/2 cup)</li><li>60 g (1/2 cup) green peas &amp; 50 g (1/3 cup) diced capsicum (bell pepper)</li><li>1/2 tsp turmeric powder &amp; 1/2 tsp salt</li><li>15 ml (1 tbsp) fresh lemon juice &amp; 2 tbsp chopped coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 290 kcal (approx.) | Protein: 7 g | Carbs: 44 g | Fat: 10 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Rinse poha gently in a colander under running water for 15 seconds and set aside to soften.</li><li>Heat oil in a wide pan over medium heat. Roast peanuts for 2 minutes until crisp, then set aside.</li><li>Add mustard seeds and curry leaves to the same pan. Once they splutter, sauté onion for 2 minutes.</li><li>Add green peas, capsicum (bell pepper), turmeric, and salt. Cover and cook for 3–4 minutes until tender.</li><li>Fold in softened poha and roasted peanuts. Toss gently for 2 minutes on low heat.</li><li>Turn off heat, stir in lemon juice and fresh coriander (cilantro), and serve warm.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use thick or medium poha—thin poha turns mushy when rinsed.</p>
+            <p><strong>Substitutions:</strong> Swap peanuts with toasted almonds or pumpkin seeds for a peanut-free version.</p>
+            <p><strong>Storage:</strong> Best enjoyed fresh; refrigerate up to 24 hours and sprinkle 1 tbsp water before reheating.</p>
+            <p><strong>Allergens:</strong> Peanuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Moong Dal Chilla</h3>
+          <p class="recipe-intro">A protein-rich savory crepe made from soaked yellow moong lentils—light, crisp, and ideal for busy mornings.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins (+ soaking)</span>
+            <span><strong>Cook:</strong> 12 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Moong Dal Chilla" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (3/4 cup) yellow split moong dal, soaked 2 hours</li><li>15 g (1 tbsp) grated fresh ginger &amp; 1 green chili (optional)</li><li>1/2 tsp cumin seeds &amp; 1/2 tsp salt</li><li>120 ml (1/2 cup) water for blending</li><li>80 g (1/2 cup) crumbled paneer (or firm tofu)</li><li>40 g (1/3 cup) finely chopped capsicum (bell pepper) &amp; 2 tbsp coriander (cilantro)</li><li>10 ml (2 tsp) ghee or olive oil for cooking</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 340 kcal (approx.) | Protein: 19 g | Carbs: 38 g | Fat: 11 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Drain soaked moong dal and blend with ginger, green chili, cumin, salt, and water until smooth.</li><li>Heat a non-stick skillet over medium heat (180°C / 355°F) and brush lightly with ghee or oil.</li><li>Pour 1 ladle of batter and spread in a thin 18 cm (7-inch) circle.</li><li>Cook 2 minutes until golden underneath, drizzle 1/2 tsp ghee on top, and flip.</li><li>Scatter crumbled paneer, capsicum, and coriander on one half, fold, and serve hot with mint chutney.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Let the batter rest 10 minutes before cooking for crisp edges.</p>
+            <p><strong>Substitutions:</strong> Use firm crumbled tofu instead of paneer for a dairy-free, vegan meal.</p>
+            <p><strong>Storage:</strong> Batter keeps refrigerated for 2 days; cook fresh chillas as needed.</p>
+            <p><strong>Allergens:</strong> Dairy (optional paneer)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Instant Ragi Dosa</h3>
+          <p class="recipe-intro">A wholesome, calcium- and fiber-containing South Indian-inspired crepe requiring zero overnight fermentation.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 12 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Instant Ragi Dosa" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (3/4 cup) ragi (finger millet) flour</li><li>30 g (1/4 cup) rice flour &amp; 2 tbsp fine semolina (optional for extra crispness)</li><li>300 ml (1.25 cups) water (or thin buttermilk)</li><li>1 small onion, finely chopped (50 g / 1/3 cup)</li><li>1/2 tsp cumin seeds, 6 chopped curry leaves &amp; 1/2 tsp salt</li><li>10 ml (2 tsp) cold-pressed sesame or olive oil</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 260 kcal (approx.) | Protein: 6 g | Carbs: 45 g | Fat: 6 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk ragi flour, rice flour, salt, cumin, onion, and curry leaves with water to form a thin, watery batter.</li><li>Heat a flat skillet over medium-high heat and lightly grease with oil.</li><li>Stir the batter well and pour from the outer edge inward to form a lacy crepe.</li><li>Drizzle 1/2 tsp oil around edges and cook 2–3 minutes until crisp.</li><li>Fold and serve warm with coconut chutney or sambar.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Always stir the batter before pouring each dosa since ragi flour settles at the bottom.</p>
+            <p><strong>Substitutions:</strong> Skip semolina and use 100% rice flour for a strictly gluten-free crepe.</p>
+            <p><strong>Storage:</strong> Batter lasts 24 hours in the refrigerator.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">High-Fiber</span>
+          </div>
+          <h3>Vegetable Oats Upma</h3>
+          <p class="recipe-intro">A fiber-rich twist on classic Indian upma that keeps you satisfied through busy mornings.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Vegetable Oats Upma" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (1 cup) rolled oats</li><li>10 ml (2 tsp) olive oil or ghee</li><li>1 tsp mustard seeds, 1 tsp urad dal &amp; 6 curry leaves</li><li>1 small carrot, finely diced (60 g / 1/2 cup) &amp; 50 g (1/3 cup) green peas</li><li>240 ml (1 cup) hot water &amp; 1/2 tsp salt</li><li>1 tbsp lemon juice &amp; 2 tbsp coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 275 kcal (approx.) | Protein: 8 g | Carbs: 42 g | Fat: 8 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Dry-roast rolled oats in a pan for 3 minutes until fragrant; transfer to a plate.</li><li>Heat oil in the same pan, add mustard seeds, urad dal, and curry leaves.</li><li>Add carrots and peas; sauté 3 minutes until tender-crisp.</li><li>Pour in hot water and salt, bring to a simmer, then stir in roasted oats.</li><li>Cover and cook on low heat for 2–3 minutes until water is absorbed. Fluff with lemon and coriander.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use old-fashioned rolled oats rather than instant oats for a fluffy, non-sticky texture.</p>
+            <p><strong>Substitutions:</strong> Add 2 tbsp roasted peanuts or cashews on top for extra crunch and calories.</p>
+            <p><strong>Storage:</strong> Best served warm; keeps 1 day refrigerated.</p>
+            <p><strong>Allergens:</strong> None (optional cashews)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Besan Chilla (Savory Chickpea Pancake)</h3>
+          <p class="recipe-intro">An everyday Indian pantry staple ready in 15 minutes using chickpea flour and crisp chopped vegetables.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Besan Chilla (Savory Chickpea Pancake)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (1 cup) besan (chickpea / gram flour)</li><li>180 ml (3/4 cup) water</li><li>50 g (1/3 cup) finely chopped tomato &amp; 50 g (1/3 cup) capsicum (bell pepper)</li><li>1/4 tsp turmeric, 1/4 tsp ajwain (carom seeds), 1/2 tsp salt</li><li>2 tbsp chopped coriander (cilantro) &amp; 10 ml (2 tsp) oil or ghee</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 295 kcal (approx.) | Protein: 14 g | Carbs: 39 g | Fat: 8 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk besan, water, turmeric, ajwain, and salt into a smooth, lump-free batter.</li><li>Fold in chopped tomato, capsicum, and coriander (cilantro).</li><li>Heat a skillet over medium heat, brush with oil, and pour half the batter.</li><li>Cook 2–3 minutes per side until golden brown and cooked through.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Ajwain adds traditional aroma and pairs wonderfully with chickpea flour.</p>
+            <p><strong>Substitutions:</strong> Add 40 g grated zucchini (courgette) or spinach to boost vegetable intake.</p>
+            <p><strong>Storage:</strong> Refrigerate cooked chillas up to 2 days; reheat in a dry skillet.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Warm Ragi &amp; Banana-Almond Porridge</h3>
+          <p class="recipe-intro">A warm, calcium-containing bowl ideal for wholesome morning nourishment.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 7 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Warm Ragi &amp; Banana-Almond Porridge" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>30 g (3 tbsp) ragi (finger millet) flour</li><li>240 ml (1 cup) milk or almond milk</li><li>1 ripe mashed banana (100 g), 15 g (1 tbsp) almond butter &amp; pinch cinnamon</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 380 kcal (approx.) | Protein: 12 g | Carbs: 52 g | Fat: 14 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk ragi flour into cold milk in a small saucepan so no lumps form.</li><li>Cook over medium-low heat for 5–6 minutes, stirring continuously until thick and glossy.</li><li>Remove from heat, stir in mashed banana, almond butter, and cinnamon, and serve warm.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Always whisk ragi into cold or room-temperature milk before turning on the stove.</p>
+            <p><strong>Substitutions:</strong> Swap almond butter with peanut butter or tahini.</p>
+            <p><strong>Storage:</strong> Best served warm right after cooking.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">High-Fiber</span>
+          </div>
+          <h3>Chia &amp; Walnut Overnight Oats</h3>
+          <p class="recipe-intro">Prep in 5 minutes at night for a balanced, ready-to-eat breakfast.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins (+ chill)</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Chia &amp; Walnut Overnight Oats" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>45 g (1/2 cup) rolled oats &amp; 12 g (1 tbsp) chia seeds</li><li>120 g (1/2 cup) plain Greek yogurt &amp; 120 ml (1/2 cup) milk or almond milk</li><li>15 g (2 tbsp) chopped walnuts, 60 g (1/2 cup) berries &amp; 1 tsp pure maple syrup (optional)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 410 kcal (approx.) | Protein: 19 g | Carbs: 47 g | Fat: 16 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Stir rolled oats, chia seeds, Greek yogurt, milk, and maple syrup in a jar.</li><li>Cover and refrigerate at least 4 hours or overnight.</li><li>Top with chopped walnuts and fresh berries before serving.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Add 2 tbsp extra milk in the morning if you prefer a looser consistency.</p>
+            <p><strong>Substitutions:</strong> Use coconut yogurt and almond milk for a vegan breakfast.</p>
+            <p><strong>Storage:</strong> Keeps up to 3 days refrigerated.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free (with GF oats)</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Rose &amp; Berry Greek Yogurt Parfait</h3>
+          <p class="recipe-intro">A bright, protein-rich morning parfait ready in under 5 minutes.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Rose &amp; Berry Greek Yogurt Parfait" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (3/4 cup) plain Greek yogurt</li><li>30 g (1/3 cup) toasted oat granola &amp; 15 g (2 tbsp) pistachios</li><li>50 g (1/3 cup) berries or pomegranate arils &amp; 1 tsp honey (optional)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 350 kcal (approx.) | Protein: 23 g | Carbs: 34 g | Fat: 13 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Spoon half the Greek yogurt into a glass or bowl, layer with berries and granola.</li><li>Repeat layers and finish with pistachios and a light drizzle of honey.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Layer just before eating so the granola stays crunchy.</p>
+            <p><strong>Substitutions:</strong> Use thick hung curd (dahi) in India or skyr in Europe/North America.</p>
+            <p><strong>Storage:</strong> Assemble fresh; components keep 4 days separately.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (without egg)</span>
+          </div>
+          <h3>Sourdough Avocado &amp; Hemp Seed Toast</h3>
+          <p class="recipe-intro">Simple, wholesome fats and whole grains with optional soft-scrambled eggs for extra protein.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 7 mins</span>
+            <span><strong>Cook:</strong> 3 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Sourdough Avocado &amp; Hemp Seed Toast" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>2 slices (80 g) toasted sourdough or whole-wheat bread</li><li>1/2 ripe avocado (75 g), mashed with 1 tsp lemon juice &amp; pinch sea salt</li><li>15 g (1.5 tbsp) hemp seeds, cherry tomatoes &amp; pinch red chili flakes</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 365 kcal (approx.) | Protein: 12 g | Carbs: 39 g | Fat: 18 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Toast sourdough slices until crisp and golden.</li><li>Mash avocado with lemon juice and salt; spread generously over warm toast.</li><li>Top with halved cherry tomatoes, hemp seeds, and chili flakes.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Add 1–2 poached or soft-scrambled eggs on top for a 22 g protein breakfast.</p>
+            <p><strong>Substitutions:</strong> Use gluten-free seeded bread or multigrain toast.</p>
+            <p><strong>Storage:</strong> Best eaten immediately.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Cottage Cheese &amp; Oat Pancakes</h3>
+          <p class="recipe-intro">Wholesome weekend-style pancakes with no refined white flour or protein powder.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Cottage Cheese &amp; Oat Pancakes" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>60 g (2/3 cup) rolled oats &amp; 120 g (1/2 cup) cottage cheese (or soft paneer)</li><li>1 ripe banana (100 g), 2 eggs, 1/2 tsp baking powder &amp; 1/2 tsp cinnamon</li><li>10 ml (2 tsp) butter or coconut oil for the skillet</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 330 kcal (approx.) | Protein: 18 g | Carbs: 40 g | Fat: 10 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend oats, cottage cheese, banana, eggs, baking powder, and cinnamon for 30 seconds until smooth.</li><li>Heat a non-stick skillet over medium-low heat (165°C / 330°F) and grease lightly.</li><li>Pour 60 ml (1/4 cup) batter per pancake; cook 2 minutes until bubbles appear, flip, and cook 90 seconds.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Keep heat medium-low so the banana sugars don't brown too quickly.</p>
+            <p><strong>Substitutions:</strong> Use crumbled paneer + 2 tbsp milk in place of cottage cheese.</p>
+            <p><strong>Storage:</strong> Refrigerate cooked pancakes 3 days; reheat in a toaster.</p>
+            <p><strong>Allergens:</strong> Dairy, Eggs</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with plant milk)</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Antioxidant Berry Smoothie Bowl</h3>
+          <p class="recipe-intro">A refreshing, colorful bowl packed with natural fruit sweetness and crunchy seeds.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="Antioxidant Berry Smoothie Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (1 cup) frozen mixed berries &amp; 1 frozen banana (100 g)</li><li>120 ml (1/2 cup) milk, almond milk, or plain kefir</li><li>1 tbsp pumpkin seeds, 1 tsp chia seeds &amp; 2 tbsp sliced strawberries</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 310 kcal (approx.) | Protein: 8 g | Carbs: 54 g | Fat: 8 g | Fiber: 10 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend frozen berries, banana, and liquid on low-medium speed until thick and spoonable.</li><li>Scoop into a chilled bowl and top with pumpkin seeds, chia seeds, and fresh berries.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use minimal liquid so the bowl stays thick enough to hold toppings.</p>
+            <p><strong>Substitutions:</strong> Add 1 tbsp peanut or almond butter for extra calories and creaminess.</p>
+            <p><strong>Storage:</strong> Serve immediately.</p>
+            <p><strong>Allergens:</strong> Tree nuts (optional)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with plant milk)</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Dark Cocoa &amp; Berry Chia Pudding</h3>
+          <p class="recipe-intro">A fiber-rich make-ahead dessert or breakfast treat.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins (+ chill)</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Dark Cocoa &amp; Berry Chia Pudding" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>45 g (1/4 cup) chia seeds &amp; 300 ml (1.25 cups) milk or almond milk</li><li>15 g (2 tbsp) unsweetened cocoa powder &amp; 15 ml (1 tbsp) maple syrup or date paste</li><li>1/2 tsp vanilla extract &amp; 80 g (1/2 cup) fresh berries</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 190 kcal (approx.) | Protein: 6 g | Carbs: 21 g | Fat: 9 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk cocoa powder, maple syrup, vanilla, and milk until smooth, then whisk in chia seeds.</li><li>Let stand 10 minutes, whisk again to prevent clumping, then chill 3+ hours.</li><li>Top with fresh berries before serving.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Whisking twice in the first 10 minutes guarantees a smooth pudding.</p>
+            <p><strong>Substitutions:</strong> Omit cocoa for classic vanilla chia pudding.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 4 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Warm Cinnamon Banana-Walnut Oat Bread</h3>
+          <p class="recipe-intro">Wholesome breakfast or afternoon slice with natural banana sweetness.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 38 mins</span>
+            <span><strong>Servings:</strong> 8</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="Warm Cinnamon Banana-Walnut Oat Bread" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>3 ripe mashed bananas (330 g) &amp; 160 g (1.5 cups) oat flour</li><li>2 large eggs, 45 ml (3 tbsp) melted ghee or coconut oil &amp; 1 tsp cinnamon</li><li>60 g (1/2 cup) chopped walnuts, 1 tsp baking powder &amp; 1/2 tsp baking soda</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 215 kcal per slice (approx.) | Protein: 6 g | Carbs: 25 g | Fat: 11 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 175°C (350°F) and line a standard loaf pan.</li><li>Whisk mashed bananas, eggs, and melted oil; fold in oat flour, cinnamon, baking powder, soda, and walnuts.</li><li>Bake 35–40 minutes until a toothpick inserted in the center comes out clean. Cool 15 minutes before slicing.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Wait until cool before slicing so the oat crumb sets nicely.</p>
+            <p><strong>Substitutions:</strong> Use 2 flax eggs to make it egg-free.</p>
+            <p><strong>Storage:</strong> Refrigerate wrapped up to 5 days or freeze slices.</p>
+            <p><strong>Allergens:</strong> Eggs, Tree nuts (walnuts)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="page-break" id="ch3">
+    <div class="chapter-head"><span class="chapter-num">Chapter 3</span><h2>Indian Traditional Healthy Recipes</h2><p>Wholesome homestyle Indian dals, khichdi, curries, and multigrain flatbreads.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Millet &amp; Moong Dal Khichdi</h3>
+          <p class="recipe-intro">A nourishing one-pot meal combining whole-grain millet and lentils for balanced everyday energy.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 20 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Millet &amp; Moong Dal Khichdi" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (1/2 cup) foxtail or barnyard millet, rinsed</li><li>80 g (1/3 cup) yellow split moong dal, rinsed</li><li>15 ml (1 tbsp) pure ghee (or olive oil)</li><li>1 tsp cumin seeds, 1/2 tsp turmeric &amp; 1 tbsp grated fresh ginger</li><li>80 g (1/2 cup) diced carrots &amp; 60 g (1/2 cup) green peas</li><li>720 ml (3 cups) water &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 410 kcal (approx.) | Protein: 15 g | Carbs: 64 g | Fat: 10 g | Fiber: 8 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat ghee in a pressure cooker or heavy pot. Add cumin seeds and ginger; sauté 30 seconds.</li><li>Add carrots, peas, turmeric, rinsed millet, and moong dal; stir for 1 minute.</li><li>Pour in water and salt. Pressure cook for 3 whistles (or simmer covered 20–25 minutes) until soft.</li><li>Fluff gently and serve warm with a spoon of ghee or fresh yogurt (curd).</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Add 1/2 cup extra hot water after cooking if you prefer a softer, porridge-like consistency.</p>
+            <p><strong>Substitutions:</strong> Use brown rice or quinoa instead of millet, and olive oil instead of ghee for vegan.</p>
+            <p><strong>Storage:</strong> Keeps refrigerated for 3 days; thin with warm water when reheating.</p>
+            <p><strong>Allergens:</strong> Dairy (ghee)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Medium</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Light Homemade Palak Paneer</h3>
+          <p class="recipe-intro">Restaurant-style flavor made light at home without heavy cream, letting fresh spinach and spices shine.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cover_wholesome_table.jpg" alt="Light Homemade Palak Paneer" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>300 g (10 cups) fresh baby spinach leaves</li><li>200 g (7 oz) fresh paneer, cut into 2 cm cubes</li><li>15 ml (1 tbsp) olive oil or ghee</li><li>1 medium onion, chopped (100 g) &amp; 2 tomatoes, chopped (150 g)</li><li>4 cloves garlic, 1 tbsp grated ginger &amp; 1 tsp cumin seeds</li><li>1/2 tsp garam masala, 1/2 tsp coriander powder &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 310 kcal (approx.) | Protein: 17 g | Carbs: 14 g | Fat: 21 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blanch spinach in boiling water for 2 minutes, then transfer immediately to ice water to keep the bright green color. Blend smooth.</li><li>Heat oil in a skillet, add cumin seeds, garlic, ginger, and onion; sauté 5 minutes until golden.</li><li>Add tomatoes, coriander powder, and salt; cook 5 minutes until soft.</li><li>Pour in the spinach puree and garam masala; simmer 4 minutes.</li><li>Gently fold in paneer cubes, simmer 2 minutes, and serve with multigrain roti.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Soaking paneer cubes in warm water for 10 minutes keeps them pillowy soft.</p>
+            <p><strong>Substitutions:</strong> Replace paneer with extra-firm tofu and ghee with olive oil for a vegan dish.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days; freezes well for up to 1 month.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">High-Fiber</span>
+          </div>
+          <h3>Soft Multigrain Roti</h3>
+          <p class="recipe-intro">Upgrade everyday rotis by blending whole wheat with nutrient-dense grains and seeds.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 12 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cover_wholesome_table.jpg" alt="Soft Multigrain Roti" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>180 g (1.5 cups) whole-wheat flour (atta)</li><li>40 g (1/3 cup) besan (chickpea flour) &amp; 30 g (1/4 cup) oat flour</li><li>15 g (2 tbsp) ground flaxseed</li><li>1/2 tsp salt &amp; 200 ml (approx. 3/4 cup + 2 tbsp) warm water</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 195 kcal per 2 rotis (approx.) | Protein: 7 g | Carbs: 36 g | Fat: 3 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Combine whole-wheat flour, besan, oat flour, ground flaxseed, and salt in a mixing bowl.</li><li>Gradually add warm water and knead 5 minutes into a smooth, pliable dough. Rest covered 15 minutes.</li><li>Divide into 8 equal balls and roll each into a 16 cm (6.5-inch) circle.</li><li>Cook on a hot skillet (tawa) over medium-high heat until brown spots appear on both sides.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Using warm water keeps multigrain dough soft and easy to roll.</p>
+            <p><strong>Substitutions:</strong> Use millet (jowar or bajra) flour in place of oat flour for variety.</p>
+            <p><strong>Storage:</strong> Keep wrapped in a clean cloth in a casserole up to 24 hours.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Fragrant Vegetable Pulao</h3>
+          <p class="recipe-intro">A colorful, aromatic one-pot rice dish that pairs effortlessly with raita or mixed dal.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Fragrant Vegetable Pulao" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1 cup) aged basmati rice, rinsed and soaked 20 minutes</li><li>15 ml (1 tbsp) ghee or olive oil</li><li>1 bay leaf, 3 green cardamom pods, 1-inch cinnamon stick &amp; 1 tsp cumin</li><li>150 g (1 cup) mixed diced carrots, green beans &amp; green peas</li><li>420 ml (1.75 cups) water &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 310 kcal (approx.) | Protein: 7 g | Carbs: 56 g | Fat: 6 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat ghee in a heavy pot; toast bay leaf, cardamom, cinnamon, and cumin for 30 seconds.</li><li>Add mixed vegetables and sauté 2 minutes.</li><li>Drain soaked rice, gently stir into the pot for 1 minute, then add water and salt.</li><li>Bring to a boil, reduce heat to lowest setting, cover tightly, and cook 12 minutes.</li><li>Let rest covered 5 minutes before fluffing with a fork.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Resting the pot off the heat for 5 minutes ensures separate, fluffy rice grains.</p>
+            <p><strong>Substitutions:</strong> Use brown basmati rice (increase water to 2.25 cups and cook 30 minutes).</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> Dairy (optional ghee), Tree nuts (optional cashews)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with oil)</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Panchmel Mixed Dal</h3>
+          <p class="recipe-intro">Combining multiple lentils creates rich flavor, creamy texture, and diverse plant protein.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Panchmel Mixed Dal" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1 cup) combined lentils (toor, moong, masoor, chana, urad), rinsed</li><li>720 ml (3 cups) water &amp; 1/2 tsp turmeric</li><li>15 ml (1 tbsp) ghee or olive oil</li><li>1 tsp cumin seeds, 4 cloves chopped garlic &amp; 150 g (1 cup) chopped tomatoes</li><li>1/2 tsp red chili powder, 1 tsp salt &amp; 2 tbsp coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 235 kcal (approx.) | Protein: 13 g | Carbs: 34 g | Fat: 5 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Pressure cook rinsed lentils with water and turmeric for 4 whistles (or simmer 30 minutes) until tender.</li><li>In a small pan, heat ghee or oil; sauté cumin seeds and garlic until golden.</li><li>Add tomatoes, chili powder, and salt; cook 4 minutes until tomatoes soften.</li><li>Pour the tempering into the cooked dal, simmer 3 minutes, and garnish with coriander (cilantro).</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Mash a ladle of cooked lentils slightly for a naturally thick, comforting broth.</p>
+            <p><strong>Substitutions:</strong> Use any 2 or 3 lentils you have on hand if all five aren't available.</p>
+            <p><strong>Storage:</strong> Keeps 4 days refrigerated; freezes well for 1 month.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Homestyle Chickpea Curry (Chana Masala)</h3>
+          <p class="recipe-intro">A satisfying plant-protein curry using everyday pantry spices and minimal oil.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 20 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Homestyle Chickpea Curry (Chana Masala)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>400 g (2.25 cups) cooked or canned chickpeas, drained and rinsed</li><li>15 ml (1 tbsp) olive or sunflower oil</li><li>1 onion, finely chopped (100 g) &amp; 2 tomatoes, pureed (180 g)</li><li>1 tbsp ginger-garlic paste, 1 tsp cumin, 1 tsp coriander powder &amp; 1/2 tsp garam masala</li><li>180 ml (3/4 cup) water &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 290 kcal (approx.) | Protein: 12 g | Carbs: 43 g | Fat: 7 g | Fiber: 10 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat oil in a skillet; sauté onion 5 minutes until golden brown.</li><li>Stir in ginger-garlic paste and cook 1 minute, then add pureed tomatoes and ground spices.</li><li>Cook 5 minutes until the tomato sauce thickens.</li><li>Add chickpeas, water, and salt; simmer covered 10 minutes so flavors meld.</li><li>Garnish with fresh coriander (cilantro) and serve with brown rice or roti.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Lightly mashing a few chickpeas thickens the gravy naturally without extra oil.</p>
+            <p><strong>Substitutions:</strong> Swap chickpeas with red kidney beans (rajma) using the same spice base.</p>
+            <p><strong>Storage:</strong> Keeps 4 days in the refrigerator; tastes even better the next day.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Warm Spiced Indian Vegetable Soup</h3>
+          <p class="recipe-intro">Wholesome homemade vegetable soup gently spiced with black pepper and fresh ginger.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Warm Spiced Indian Vegetable Soup" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (3/4 cup) chopped carrots &amp; 100 g (3/4 cup) diced courgette (zucchini)</li><li>150 g (1 cup) chopped tomatoes &amp; 30 g (1/4 cup) sweet corn</li><li>1 tbsp grated fresh ginger &amp; 2 cloves crushed garlic</li><li>600 ml (2.5 cups) water or vegetable broth</li><li>1/2 tsp freshly cracked black pepper &amp; 1/2 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 130 kcal (approx.) | Protein: 4 g | Carbs: 27 g | Fat: 1 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Combine carrots, zucchini, tomatoes, ginger, garlic, and water in a pot.</li><li>Simmer covered 15 minutes until vegetables are tender. Blend half for body, or keep chunky.</li><li>Stir in sweet corn, salt, and black pepper; simmer 3 minutes and serve piping hot.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use a splash of lemon juice right before serving to brighten the flavors.</p>
+            <p><strong>Substitutions:</strong> Add 50 g cooked yellow moong dal while simmering for extra creaminess and protein.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Tandoori Paneer &amp; Veggie Rice Bowl</h3>
+          <p class="recipe-intro">A balanced, protein-rich Indian meal bowl with vibrant roasted vegetables.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 15 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Tandoori Paneer &amp; Veggie Rice Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (7 oz) paneer cubes &amp; 100 g (2/3 cup) diced capsicum (bell pepper)</li><li>60 g (1/4 cup) thick Greek yogurt/hung curd, 1 tsp tandoori spice, 1/2 tsp turmeric &amp; 1/2 tsp salt</li><li>10 ml (2 tsp) olive oil or ghee &amp; 250 g (1.5 cups) cooked basmati or brown rice</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 485 kcal (approx.) | Protein: 24 g | Carbs: 44 g | Fat: 23 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Toss paneer and bell peppers in yogurt, tandoori spice, turmeric, salt, and 1 tsp oil.</li><li>Pan-sear or bake at 200°C (400°F) for 12–14 minutes until edges char lightly.</li><li>Serve over warm rice with sliced cucumber and mint yogurt.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Using thick yogurt prevents the marinade from turning watery in the pan.</p>
+            <p><strong>Substitutions:</strong> Use extra-firm tofu or skinless chicken breast cubes instead of paneer.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Homestyle Rajma &amp; Brown Rice Bowl</h3>
+          <p class="recipe-intro">A beloved North Indian comfort classic delivering plant protein and dietary fiber.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 25 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Homestyle Rajma &amp; Brown Rice Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>400 g (2.25 cups) cooked red kidney beans (rajma)</li><li>15 ml (1 tbsp) oil, 1 chopped onion (100 g) &amp; 2 pureed tomatoes (180 g)</li><li>1 tbsp ginger-garlic paste, 1 tsp cumin, 1 tsp coriander, 1/2 tsp garam masala &amp; salt</li><li>300 g (2 cups) cooked brown rice</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 390 kcal (approx.) | Protein: 14 g | Carbs: 66 g | Fat: 7 g | Fiber: 12 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat oil, sauté onion until golden, then add ginger-garlic paste and pureed tomatoes.</li><li>Cook with spices 6 minutes until thickened, then add kidney beans and 240 ml (1 cup) water.</li><li>Simmer 15 minutes until creamy and serve warm over brown rice.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> If using dried rajma, soak overnight and discard soaking water before pressure cooking.</p>
+            <p><strong>Substitutions:</strong> Serve with quinoa or multigrain roti instead of brown rice.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 4 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Smoky Roasted Eggplant (Baingan Bharta)</h3>
+          <p class="recipe-intro">Deep smoky flavor using oven-roasting and just 1 tablespoon of oil.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 25 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cover_wholesome_table.jpg" alt="Smoky Roasted Eggplant (Baingan Bharta)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>1 large aubergine (eggplant, ~450 g / 1 lb)</li><li>15 ml (1 tbsp) mustard or olive oil</li><li>1 onion, chopped (100 g), 2 tomatoes, chopped (150 g) &amp; 4 cloves garlic</li><li>60 g (1/2 cup) green peas, 1/2 tsp cumin, 1/2 tsp turmeric &amp; coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 155 kcal (approx.) | Protein: 4 g | Carbs: 22 g | Fat: 6 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Prick aubergine with a fork and roast at 220°C (425°F) for 25 minutes until collapsed; peel skin and mash.</li><li>Heat oil in a pan, sauté cumin, garlic, and onion 4 minutes.</li><li>Add tomatoes, peas, turmeric, and salt; cook 5 minutes, then fold in mashed aubergine for 4 minutes.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Roasting whole in the oven keeps cleanup effortless while giving authentic flavor.</p>
+            <p><strong>Substitutions:</strong> Serve with multigrain roti or toasted sourdough.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="page-break" id="ch4">
+    <div class="chapter-head"><span class="chapter-num">Chapter 4</span><h2>Global Healthy Meals</h2><p>Mediterranean salads, quinoa bowls, whole-wheat pasta, wraps, soups, and baked fish.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Mediterranean</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Mediterranean Chickpea &amp; Feta Salad</h3>
+          <p class="recipe-intro">A bright, no-cook Mediterranean meal that stays crisp even for next-day lunches.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Mediterranean Chickpea &amp; Feta Salad" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>250 g (1.5 cups) cooked chickpeas, rinsed &amp; 150 g (1 cup) diced cucumber</li><li>150 g (1 cup) halved cherry tomatoes &amp; 75 g (1/2 cup) diced bell pepper (capsicum)</li><li>50 g (1/3 cup) crumbled feta cheese &amp; 2 tbsp chopped parsley or coriander (cilantro)</li><li>20 ml (4 tsp) extra virgin olive oil, 15 ml (1 tbsp) lemon juice &amp; 1/2 tsp dried oregano</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 375 kcal (approx.) | Protein: 14 g | Carbs: 36 g | Fat: 19 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Combine chickpeas, cucumber, cherry tomatoes, bell pepper, parsley, and feta in a large bowl.</li><li>Whisk olive oil, lemon juice, oregano, salt, and black pepper.</li><li>Pour dressing over the salad, toss gently, and serve chilled or at room temperature.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Let it sit 10 minutes before serving so the chickpeas absorb the lemon dressing.</p>
+            <p><strong>Substitutions:</strong> Omit feta or use cubed paneer/avocado to adjust for dairy preferences.</p>
+            <p><strong>Storage:</strong> Keeps 3 days refrigerated.</p>
+            <p><strong>Allergens:</strong> Dairy (feta)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Roasted Veggie &amp; Quinoa Power Bowl</h3>
+          <p class="recipe-intro">A colorful grain bowl combining warm roasted vegetables with creamy tahini dressing.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Roasted Veggie &amp; Quinoa Power Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>130 g (3/4 cup) dry quinoa, rinsed &amp; 360 ml (1.5 cups) water</li><li>150 g (1 cup) diced courgette (zucchini) &amp; 150 g (1 cup) diced bell pepper (capsicum)</li><li>15 ml (1 tbsp) extra virgin olive oil, 1/2 tsp garlic powder &amp; salt</li><li>30 g (2 tbsp) tahini, 15 ml (1 tbsp) lemon juice, 2 tbsp warm water &amp; 2 tbsp pumpkin seeds</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 465 kcal (approx.) | Protein: 15 g | Carbs: 54 g | Fat: 21 g | Fiber: 8 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 200°C (400°F). Toss zucchini and bell peppers with olive oil, garlic powder, and salt; roast 20 minutes.</li><li>Simmer quinoa with water covered for 15 minutes until tender; fluff with a fork.</li><li>Whisk tahini, lemon juice, warm water, and a pinch of salt into a pourable dressing.</li><li>Assemble bowls with quinoa, roasted veggies, pumpkin seeds, and tahini drizzle.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Rinse quinoa thoroughly under cold water before cooking to remove bitterness.</p>
+            <p><strong>Substitutions:</strong> Use brown rice or millet in place of quinoa.</p>
+            <p><strong>Storage:</strong> Refrigerate components up to 4 days for meal prep.</p>
+            <p><strong>Allergens:</strong> Sesame (tahini)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Italian / Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (without parmesan)</span>
+          </div>
+          <h3>Whole-Wheat Herb &amp; Veggie Pasta</h3>
+          <p class="recipe-intro">A quick 25-minute weeknight pasta full of colorful vegetables and Mediterranean herbs.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 15 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Whole-Wheat Herb &amp; Veggie Pasta" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (1.5 cups) dry whole-wheat penne or fusilli</li><li>15 ml (1 tbsp) extra virgin olive oil &amp; 3 cloves sliced garlic</li><li>200 g (1.3 cups) halved cherry tomatoes &amp; 60 g (2 cups) baby spinach</li><li>1/2 tsp dried Italian herbs, 1/2 tsp salt &amp; 2 tbsp grated parmesan (optional)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 385 kcal (approx.) | Protein: 13 g | Carbs: 61 g | Fat: 10 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Boil whole-wheat pasta in salted water per package directions; reserve 60 ml (1/4 cup) pasta water.</li><li>Sauté garlic in olive oil for 1 minute, add cherry tomatoes and herbs, and cook 5 minutes until blistered.</li><li>Toss in cooked pasta, spinach, and a splash of pasta water until spinach wilts. Top with parmesan if desired.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Starchy pasta water helps the olive oil cling lightly to the pasta without heavy cream.</p>
+            <p><strong>Substitutions:</strong> Use chickpea or lentil pasta for higher protein and gluten-free dining.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat), Dairy (optional parmesan)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span>
+          </div>
+          <h3>Hummus &amp; Roasted Veggie Wraps</h3>
+          <p class="recipe-intro">An easy packable lunch for work, school, or travel.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 5 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Hummus &amp; Roasted Veggie Wraps" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>2 large whole-wheat tortillas (or homemade rotis)</li><li>90 g (1/3 cup) homemade or classic hummus</li><li>60 g (1/2 cup) shredded carrots, 60 g (1/2 cup) sliced capsicum (bell pepper) &amp; baby spinach</li><li>80 g (1/2 cup) lightly spiced warm chickpeas</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 345 kcal (approx.) | Protein: 12 g | Carbs: 49 g | Fat: 11 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Warm tortillas briefly in a dry skillet so they fold without cracking.</li><li>Spread hummus across the center, layer spinach, carrots, bell pepper, and chickpeas.</li><li>Roll tightly, slice diagonally, and serve.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Pat wet vegetables dry so the wrap doesn't get soggy.</p>
+            <p><strong>Substitutions:</strong> Add sliced grilled chicken or paneer for extra protein.</p>
+            <p><strong>Storage:</strong> Wrap tightly in parchment and refrigerate up to 24 hours.</p>
+            <p><strong>Allergens:</strong> Gluten (tortilla), Sesame (hummus)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Mediterranean</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Hearty Mediterranean Red Lentil Soup</h3>
+          <p class="recipe-intro">Warm, comforting, and naturally thick without any heavy cream.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Hearty Mediterranean Red Lentil Soup" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>180 g (1 cup) red split lentils (masoor dal), rinsed</li><li>15 ml (1 tbsp) olive oil, 1 onion (100 g), 1 carrot (80 g) &amp; 2 cloves garlic</li><li>1 tsp ground cumin, 1/2 tsp smoked paprika &amp; 960 ml (4 cups) vegetable broth</li><li>15 ml (1 tbsp) fresh lemon juice &amp; chopped parsley or coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 275 kcal (approx.) | Protein: 16 g | Carbs: 41 g | Fat: 5 g | Fiber: 10 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat olive oil in a pot; sauté onion, carrot, and garlic for 5 minutes.</li><li>Stir in cumin, paprika, rinsed lentils, and vegetable broth.</li><li>Simmer covered 18–20 minutes until lentils are tender. Blend half with an immersion blender for creaminess.</li><li>Finish with lemon juice and fresh herbs.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Serve with toasted sourdough bread for dipping.</p>
+            <p><strong>Substitutions:</strong> Use yellow moong dal if red lentils aren't in your pantry.</p>
+            <p><strong>Storage:</strong> Refrigerate 4 days or freeze up to 2 months.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Non-Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">Dairy-Free</span>
+          </div>
+          <h3>Lemon Herb Baked Salmon &amp; Greens</h3>
+          <p class="recipe-intro">A 25-minute sheet-pan dinner providing omega-3 fats and high-quality protein.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 14 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Lemon Herb Baked Salmon &amp; Greens" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>2 salmon fillets (280 g / 10 oz total)</li><li>200 g (2 cups) broccoli florets or asparagus spears</li><li>15 ml (1 tbsp) extra virgin olive oil, 2 cloves minced garlic, 1 tsp dried herbs &amp; lemon slices</li><li>1/2 tsp sea salt &amp; 1/4 tsp black pepper</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 370 kcal (approx.) | Protein: 31 g | Carbs: 8 g | Fat: 23 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 200°C (400°F) and line a baking sheet with parchment.</li><li>Place salmon and broccoli on the sheet; drizzle with olive oil, garlic, herbs, salt, and pepper.</li><li>Top salmon with lemon slices and bake 12–14 minutes until salmon flakes easily with a fork.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Don't overbake—salmon stays juicy when removed as soon as the center turns opaque.</p>
+            <p><strong>Substitutions:</strong> For a vegetarian option, swap salmon with 250 g thick-sliced paneer or extra-firm tofu.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 2 days.</p>
+            <p><strong>Allergens:</strong> Fish</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Maple-Mustard Roasted Veggie &amp; Chickpea Bowl</h3>
+          <p class="recipe-intro">Sheet-pan roasting brings out natural sweetness in everyday vegetables.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 25 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Maple-Mustard Roasted Veggie &amp; Chickpea Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1.5 cups) cubed sweet potato &amp; 150 g (1.5 cups) broccoli florets</li><li>160 g (1 cup) cooked chickpeas &amp; 15 ml (1 tbsp) olive oil</li><li>Dressing: 1 tbsp olive oil, 1 tsp Dijon mustard, 1 tsp lemon juice &amp; 1 tsp maple syrup</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 380 kcal (approx.) | Protein: 12 g | Carbs: 50 g | Fat: 15 g | Fiber: 10 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Toss sweet potato, broccoli, and chickpeas with oil, salt, and pepper; roast at 200°C (400°F) for 25 minutes.</li><li>Whisk dressing ingredients together and drizzle over the warm roasted bowls.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Cut sweet potato cubes small (1.5 cm) so they finish roasting at the same time as broccoli.</p>
+            <p><strong>Substitutions:</strong> Swap sweet potato with cubed pumpkin or butternut squash.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> Mustard</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Mediterranean</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Non-Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Herb-Grilled Chicken &amp; Quinoa Bowl</h3>
+          <p class="recipe-intro">A balanced high-protein meal bowl tailored for busy weekdays.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 15 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Herb-Grilled Chicken &amp; Quinoa Bowl" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>280 g (10 oz) boneless skinless chicken breast, sliced</li><li>15 ml (1 tbsp) olive oil, 1 tsp dried oregano, 1/2 tsp garlic powder &amp; lemon juice</li><li>250 g (1.5 cups) cooked quinoa, 100 g diced cucumber &amp; 100 g cherry tomatoes</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 450 kcal (approx.) | Protein: 38 g | Carbs: 36 g | Fat: 16 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Toss chicken with half the olive oil, oregano, garlic powder, salt, and pepper.</li><li>Sear in a skillet over medium-high heat for 5–6 minutes per side until cooked through (74°C / 165°F internal).</li><li>Slice and serve over warm quinoa with fresh cucumber, tomatoes, and remaining olive oil + lemon.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Let chicken rest 3 minutes before slicing so juices stay inside.</p>
+            <p><strong>Substitutions:</strong> Use extra-firm tofu or halloumi/paneer for a vegetarian bowl.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Non-Vegetarian</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Herb Chicken &amp; Avocado Whole-Wheat Wrap</h3>
+          <p class="recipe-intro">A fast, balanced 8-minute lunch using leftover roasted chicken.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 8 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Herb Chicken &amp; Avocado Whole-Wheat Wrap" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>1 large whole-wheat tortilla (50 g)</li><li>100 g (3.5 oz) sliced cooked herb chicken breast</li><li>1/3 ripe avocado (50 g), 30 g shredded lettuce, 40 g sliced tomato &amp; 1 tsp Dijon mustard</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 385 kcal (approx.) | Protein: 32 g | Carbs: 32 g | Fat: 14 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Spread mashed avocado and Dijon mustard onto the warmed tortilla.</li><li>Layer lettuce, tomato, and sliced chicken; roll tightly and slice in half.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use leftover grilled chicken or swap in sliced paneer/chickpeas for vegetarian.</p>
+            <p><strong>Substitutions:</strong> Use a gluten-free wrap if needed.</p>
+            <p><strong>Storage:</strong> Best fresh or refrigerated up to 24 hours.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section class="page-break" id="ch5">
+    <div class="chapter-head"><span class="chapter-num">Chapter 5</span><h2>Protein-Rich &amp; Balanced Meals</h2><p>Highlighted vegetarian and non-vegetarian recipes rich in everyday protein sources.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Moong Dal Chilla</h3>
+          <p class="recipe-intro">A protein-rich savory crepe made from soaked yellow moong lentils—light, crisp, and ideal for busy mornings.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins (+ soaking)</span>
+            <span><strong>Cook:</strong> 12 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Moong Dal Chilla" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (3/4 cup) yellow split moong dal, soaked 2 hours</li><li>15 g (1 tbsp) grated fresh ginger &amp; 1 green chili (optional)</li><li>1/2 tsp cumin seeds &amp; 1/2 tsp salt</li><li>120 ml (1/2 cup) water for blending</li><li>80 g (1/2 cup) crumbled paneer (or firm tofu)</li><li>40 g (1/3 cup) finely chopped capsicum (bell pepper) &amp; 2 tbsp coriander (cilantro)</li><li>10 ml (2 tsp) ghee or olive oil for cooking</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 340 kcal (approx.) | Protein: 19 g | Carbs: 38 g | Fat: 11 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Drain soaked moong dal and blend with ginger, green chili, cumin, salt, and water until smooth.</li><li>Heat a non-stick skillet over medium heat (180°C / 355°F) and brush lightly with ghee or oil.</li><li>Pour 1 ladle of batter and spread in a thin 18 cm (7-inch) circle.</li><li>Cook 2 minutes until golden underneath, drizzle 1/2 tsp ghee on top, and flip.</li><li>Scatter crumbled paneer, capsicum, and coriander on one half, fold, and serve hot with mint chutney.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Let the batter rest 10 minutes before cooking for crisp edges.</p>
+            <p><strong>Substitutions:</strong> Use firm crumbled tofu instead of paneer for a dairy-free, vegan meal.</p>
+            <p><strong>Storage:</strong> Batter keeps refrigerated for 2 days; cook fresh chillas as needed.</p>
+            <p><strong>Allergens:</strong> Dairy (optional paneer)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Besan Chilla (Savory Chickpea Pancake)</h3>
+          <p class="recipe-intro">An everyday Indian pantry staple ready in 15 minutes using chickpea flour and crisp chopped vegetables.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_breakfast.jpg" alt="Besan Chilla (Savory Chickpea Pancake)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (1 cup) besan (chickpea / gram flour)</li><li>180 ml (3/4 cup) water</li><li>50 g (1/3 cup) finely chopped tomato &amp; 50 g (1/3 cup) capsicum (bell pepper)</li><li>1/4 tsp turmeric, 1/4 tsp ajwain (carom seeds), 1/2 tsp salt</li><li>2 tbsp chopped coriander (cilantro) &amp; 10 ml (2 tsp) oil or ghee</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 295 kcal (approx.) | Protein: 14 g | Carbs: 39 g | Fat: 8 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk besan, water, turmeric, ajwain, and salt into a smooth, lump-free batter.</li><li>Fold in chopped tomato, capsicum, and coriander (cilantro).</li><li>Heat a skillet over medium heat, brush with oil, and pour half the batter.</li><li>Cook 2–3 minutes per side until golden brown and cooked through.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Ajwain adds traditional aroma and pairs wonderfully with chickpea flour.</p>
+            <p><strong>Substitutions:</strong> Add 40 g grated zucchini (courgette) or spinach to boost vegetable intake.</p>
+            <p><strong>Storage:</strong> Refrigerate cooked chillas up to 2 days; reheat in a dry skillet.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Millet &amp; Moong Dal Khichdi</h3>
+          <p class="recipe-intro">A nourishing one-pot meal combining whole-grain millet and lentils for balanced everyday energy.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 20 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Millet &amp; Moong Dal Khichdi" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (1/2 cup) foxtail or barnyard millet, rinsed</li><li>80 g (1/3 cup) yellow split moong dal, rinsed</li><li>15 ml (1 tbsp) pure ghee (or olive oil)</li><li>1 tsp cumin seeds, 1/2 tsp turmeric &amp; 1 tbsp grated fresh ginger</li><li>80 g (1/2 cup) diced carrots &amp; 60 g (1/2 cup) green peas</li><li>720 ml (3 cups) water &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 410 kcal (approx.) | Protein: 15 g | Carbs: 64 g | Fat: 10 g | Fiber: 8 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat ghee in a pressure cooker or heavy pot. Add cumin seeds and ginger; sauté 30 seconds.</li><li>Add carrots, peas, turmeric, rinsed millet, and moong dal; stir for 1 minute.</li><li>Pour in water and salt. Pressure cook for 3 whistles (or simmer covered 20–25 minutes) until soft.</li><li>Fluff gently and serve warm with a spoon of ghee or fresh yogurt (curd).</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Add 1/2 cup extra hot water after cooking if you prefer a softer, porridge-like consistency.</p>
+            <p><strong>Substitutions:</strong> Use brown rice or quinoa instead of millet, and olive oil instead of ghee for vegan.</p>
+            <p><strong>Storage:</strong> Keeps refrigerated for 3 days; thin with warm water when reheating.</p>
+            <p><strong>Allergens:</strong> Dairy (ghee)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Medium</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">High-Protein</span>
+          </div>
+          <h3>Light Homemade Palak Paneer</h3>
+          <p class="recipe-intro">Restaurant-style flavor made light at home without heavy cream, letting fresh spinach and spices shine.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cover_wholesome_table.jpg" alt="Light Homemade Palak Paneer" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>300 g (10 cups) fresh baby spinach leaves</li><li>200 g (7 oz) fresh paneer, cut into 2 cm cubes</li><li>15 ml (1 tbsp) olive oil or ghee</li><li>1 medium onion, chopped (100 g) &amp; 2 tomatoes, chopped (150 g)</li><li>4 cloves garlic, 1 tbsp grated ginger &amp; 1 tsp cumin seeds</li><li>1/2 tsp garam masala, 1/2 tsp coriander powder &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 310 kcal (approx.) | Protein: 17 g | Carbs: 14 g | Fat: 21 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blanch spinach in boiling water for 2 minutes, then transfer immediately to ice water to keep the bright green color. Blend smooth.</li><li>Heat oil in a skillet, add cumin seeds, garlic, ginger, and onion; sauté 5 minutes until golden.</li><li>Add tomatoes, coriander powder, and salt; cook 5 minutes until soft.</li><li>Pour in the spinach puree and garam masala; simmer 4 minutes.</li><li>Gently fold in paneer cubes, simmer 2 minutes, and serve with multigrain roti.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Soaking paneer cubes in warm water for 10 minutes keeps them pillowy soft.</p>
+            <p><strong>Substitutions:</strong> Replace paneer with extra-firm tofu and ghee with olive oil for a vegan dish.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days; freezes well for up to 1 month.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with oil)</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Panchmel Mixed Dal</h3>
+          <p class="recipe-intro">Combining multiple lentils creates rich flavor, creamy texture, and diverse plant protein.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Panchmel Mixed Dal" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1 cup) combined lentils (toor, moong, masoor, chana, urad), rinsed</li><li>720 ml (3 cups) water &amp; 1/2 tsp turmeric</li><li>15 ml (1 tbsp) ghee or olive oil</li><li>1 tsp cumin seeds, 4 cloves chopped garlic &amp; 150 g (1 cup) chopped tomatoes</li><li>1/2 tsp red chili powder, 1 tsp salt &amp; 2 tbsp coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 235 kcal (approx.) | Protein: 13 g | Carbs: 34 g | Fat: 5 g | Fiber: 9 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Pressure cook rinsed lentils with water and turmeric for 4 whistles (or simmer 30 minutes) until tender.</li><li>In a small pan, heat ghee or oil; sauté cumin seeds and garlic until golden.</li><li>Add tomatoes, chili powder, and salt; cook 4 minutes until tomatoes soften.</li><li>Pour the tempering into the cooked dal, simmer 3 minutes, and garnish with coriander (cilantro).</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Mash a ladle of cooked lentils slightly for a naturally thick, comforting broth.</p>
+            <p><strong>Substitutions:</strong> Use any 2 or 3 lentils you have on hand if all five aren't available.</p>
+            <p><strong>Storage:</strong> Keeps 4 days refrigerated; freezes well for 1 month.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Homestyle Chickpea Curry (Chana Masala)</h3>
+          <p class="recipe-intro">A satisfying plant-protein curry using everyday pantry spices and minimal oil.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 20 mins</span>
+            <span><strong>Servings:</strong> 3</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_meals.jpg" alt="Homestyle Chickpea Curry (Chana Masala)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>400 g (2.25 cups) cooked or canned chickpeas, drained and rinsed</li><li>15 ml (1 tbsp) olive or sunflower oil</li><li>1 onion, finely chopped (100 g) &amp; 2 tomatoes, pureed (180 g)</li><li>1 tbsp ginger-garlic paste, 1 tsp cumin, 1 tsp coriander powder &amp; 1/2 tsp garam masala</li><li>180 ml (3/4 cup) water &amp; 3/4 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 290 kcal (approx.) | Protein: 12 g | Carbs: 43 g | Fat: 7 g | Fiber: 10 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Heat oil in a skillet; sauté onion 5 minutes until golden brown.</li><li>Stir in ginger-garlic paste and cook 1 minute, then add pureed tomatoes and ground spices.</li><li>Cook 5 minutes until the tomato sauce thickens.</li><li>Add chickpeas, water, and salt; simmer covered 10 minutes so flavors meld.</li><li>Garnish with fresh coriander (cilantro) and serve with brown rice or roti.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Lightly mashing a few chickpeas thickens the gravy naturally without extra oil.</p>
+            <p><strong>Substitutions:</strong> Swap chickpeas with red kidney beans (rajma) using the same spice base.</p>
+            <p><strong>Storage:</strong> Keeps 4 days in the refrigerator; tastes even better the next day.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 6 -->
+  <section class="page-break" id="ch6">
+    <div class="chapter-head"><span class="chapter-num">Chapter 6</span><h2>Healthy Indian Namkeen &amp; Snacks</h2><p>Crisp roasted and baked tea-time Indian snacks made with minimal oil.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Roasted Masala Makhana (Fox Nuts)</h3>
+          <p class="recipe-intro">A crisp, light alternative to fried chips that takes just 10 minutes on the stovetop.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 2 mins</span>
+            <span><strong>Cook:</strong> 8 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Roasted Masala Makhana (Fox Nuts)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>60 g (2.5 cups) makhana (lotus seeds / fox nuts)</li><li>10 ml (2 tsp) pure ghee or olive oil</li><li>1/4 tsp turmeric powder, 1/4 tsp black pepper &amp; 1/2 tsp chaat masala</li><li>1/4 tsp rock salt (or sea salt)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 165 kcal (approx.) | Protein: 4 g | Carbs: 25 g | Fat: 5 g | Fiber: 2 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Dry-roast makhana in a wide pan over low heat for 6–7 minutes, stirring constantly, until crisp enough to crush easily.</li><li>Push makhana to the side, add ghee to the center, and stir in turmeric, black pepper, chaat masala, and salt.</li><li>Toss makhana well to coat evenly, let cool 3 minutes, and enjoy.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Low heat is key—high heat burns the outside while leaving the center chewy.</p>
+            <p><strong>Substitutions:</strong> Use olive oil instead of ghee for a vegan snack.</p>
+            <p><strong>Storage:</strong> Store in an airtight glass jar for up to 2 weeks.</p>
+            <p><strong>Allergens:</strong> Dairy (ghee)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Medium</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with oil)</span>
+          </div>
+          <h3>Baked Multigrain Chakli</h3>
+          <p class="recipe-intro">Enjoy festive crunch any day of the week with oven-baked chakli.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 20 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Baked Multigrain Chakli" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (1 cup) rice flour &amp; 60 g (1/2 cup) besan (chickpea flour)</li><li>15 g (2 tbsp) white sesame seeds &amp; 1/2 tsp ajwain (carom seeds)</li><li>15 ml (1 tbsp) warm oil or melted ghee</li><li>1/2 tsp turmeric, 1/2 tsp red chili powder &amp; 3/4 tsp salt</li><li>150 ml (approx. 2/3 cup) warm water</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 145 kcal per serving (approx.) | Protein: 4 g | Carbs: 22 g | Fat: 4 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 180°C (350°F) and line a baking tray with parchment paper.</li><li>Mix flours, spices, sesame seeds, and warm oil; add warm water gradually to form a soft dough.</li><li>Fill a chakli press with dough and pipe 6–7 cm spirals onto the tray.</li><li>Bake 20–22 minutes, flipping halfway, until crisp and lightly golden.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Let chaklis cool completely on the tray—they crisp up further as they cool.</p>
+            <p><strong>Substitutions:</strong> Air-fry at 175°C (345°F) for 12–14 minutes in batches.</p>
+            <p><strong>Storage:</strong> Keeps crisp in an airtight jar for up to 3 weeks.</p>
+            <p><strong>Allergens:</strong> Sesame</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span>
+          </div>
+          <h3>Baked Whole-Wheat Methi Mathri</h3>
+          <p class="recipe-intro">Traditional tea-time crackers baked crisp with whole-wheat flour and aromatic fenugreek.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Baked Whole-Wheat Methi Mathri" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>180 g (1.5 cups) whole-wheat flour (atta)</li><li>2 tbsp dried fenugreek leaves (kasuri methi), crushed</li><li>1/2 tsp coarsely crushed black pepper &amp; 1/2 tsp ajwain</li><li>20 ml (4 tsp) melted ghee or olive oil &amp; 1/2 tsp salt</li><li>90 ml (approx. 1/3 cup) water for stiff dough</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 150 kcal per serving (approx.) | Protein: 4 g | Carbs: 23 g | Fat: 4 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 180°C (350°F). Rub ghee into flour, methi, pepper, ajwain, and salt until crumbly.</li><li>Add water gradually to knead a stiff dough; rest 10 minutes.</li><li>Roll out to 3 mm thickness, prick with a fork so they don't puff, and cut into small rounds.</li><li>Bake 16–18 minutes until crisp and golden.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Pricking the dough with a fork keeps the mathri flat and cracker-crisp.</p>
+            <p><strong>Substitutions:</strong> Use olive oil instead of ghee for a dairy-free version.</p>
+            <p><strong>Storage:</strong> Airtight container at room temperature for 2–3 weeks.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat), Dairy (ghee)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with oil)</span>
+          </div>
+          <h3>Baked Multigrain Namak Pare</h3>
+          <p class="recipe-intro">Crisp savory tea-time strips baked golden without deep-frying.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 16 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Baked Multigrain Namak Pare" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (1 cup) whole-wheat flour, 40 g (1/3 cup) oat flour &amp; 30 g (1/4 cup) besan</li><li>1 tsp cumin seeds, 1/2 tsp ajwain &amp; 1/2 tsp salt</li><li>15 ml (1 tbsp) olive oil or melted ghee</li><li>100 ml (approx. 1/3 cup + 1 tbsp) water</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 140 kcal per serving (approx.) | Protein: 5 g | Carbs: 23 g | Fat: 3 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 180°C (350°F). Combine flours, spices, salt, and oil.</li><li>Knead with water into a firm dough; roll out thin (2–3 mm) and slice into diamond strips.</li><li>Spread on a parchment-lined tray and bake 15–16 minutes until golden and crisp.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Roll thinly so every diamond bakes evenly crisp.</p>
+            <p><strong>Substitutions:</strong> Sprinkle with dried oregano or chaat masala right out of the oven.</p>
+            <p><strong>Storage:</strong> Keeps 2 weeks in an airtight jar.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Medium</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan (with oil)</span>
+          </div>
+          <h3>Baked Whole-Wheat Vegetable Samosas</h3>
+          <p class="recipe-intro">All the cozy spice of classic samosas, baked golden in the oven or air fryer.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 25 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Baked Whole-Wheat Vegetable Samosas" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>180 g (1.5 cups) whole-wheat flour, 20 ml (4 tsp) oil, 1/2 tsp ajwain &amp; salt (for pastry)</li><li>200 g (1.5 cups) boiled diced potatoes &amp; 60 g (1/2 cup) green peas</li><li>1 tsp cumin seeds, 1 tsp coriander powder, 1/2 tsp garam masala &amp; 1/2 tsp amchur (mango powder)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 245 kcal per 2 samosas (approx.) | Protein: 7 g | Carbs: 40 g | Fat: 6 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Knead firm pastry dough with flour, oil, ajwain, salt, and ~80 ml water; rest 15 minutes.</li><li>Sauté cumin, potatoes, peas, and spices for 4 minutes to make the filling; cool completely.</li><li>Roll dough into ovals, halve, shape into cones, fill with 1.5 tbsp filling, and seal edges.</li><li>Brush lightly with oil and bake at 190°C (375°F) for 20–22 minutes until crisp.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Always cool the filling completely before stuffing so the crust stays crisp.</p>
+            <p><strong>Substitutions:</strong> Use sweet potato instead of white potato for extra fiber.</p>
+            <p><strong>Storage:</strong> Refrigerate baked samosas 2 days; re-crisp in oven or air fryer for 4 minutes.</p>
+            <p><strong>Allergens:</strong> Gluten (wheat)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Crunchy Masala Roasted Chana</h3>
+          <p class="recipe-intro">A portable, protein- and fiber-rich crunch snack you can keep at your desk.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 20 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Crunchy Masala Roasted Chana" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>300 g (2 cups) cooked or canned chickpeas, patted completely dry</li><li>10 ml (2 tsp) olive oil</li><li>1/2 tsp cumin powder, 1/2 tsp chaat masala, 1/4 tsp turmeric &amp; 1/2 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 160 kcal (approx.) | Protein: 8 g | Carbs: 23 g | Fat: 4 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 200°C (400°F). Dry chickpeas thoroughly with a clean kitchen towel.</li><li>Toss chickpeas with olive oil and salt; roast 18–20 minutes, shaking tray halfway.</li><li>Remove from oven and immediately toss with cumin, turmeric, and chaat masala while warm.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Drying the chickpeas well before roasting is the secret to maximum crunch.</p>
+            <p><strong>Substitutions:</strong> Use black chickpeas (kala chana) for a traditional nutty flavor.</p>
+            <p><strong>Storage:</strong> Store in an airtight jar up to 5 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Steamed Khaman Dhokla</h3>
+          <p class="recipe-intro">Naturally steamed and oil-light, dhokla makes a bright snack or light breakfast.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 15 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Steamed Khaman Dhokla" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (1.25 cups) besan (chickpea flour) &amp; 180 ml (3/4 cup) water</li><li>1 tbsp lemon juice, 1/2 tsp ginger paste, 1/4 tsp turmeric &amp; 1/2 tsp salt</li><li>1 tsp fruit salt (Eno) or 1/2 tsp baking soda</li><li>Tempering: 2 tsp oil, 1 tsp mustard seeds, 8 curry leaves, 2 tbsp water &amp; coriander (cilantro)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 175 kcal (approx.) | Protein: 8 g | Carbs: 25 g | Fat: 4 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk besan, water, lemon juice, ginger, turmeric, and salt until smooth.</li><li>Stir in fruit salt gently until frothy, pour immediately into a greased steamer tin, and steam 12–15 minutes.</li><li>Heat oil in a small pan, crackle mustard seeds and curry leaves, add 2 tbsp water, and spoon over cut dhokla squares.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Steam immediately after adding fruit salt so the dhokla rises light and spongy.</p>
+            <p><strong>Substitutions:</strong> Use yellow moong dal batter in place of besan for Moong Dhokla.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Puffed Rice &amp; Makhana Chivda</h3>
+          <p class="recipe-intro">A crunchy homemade Indian trail mix with minimal oil.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Puffed Rice &amp; Makhana Chivda" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>80 g (4 cups) puffed rice (murmura) &amp; 30 g (1.5 cups) makhana</li><li>45 g (1/3 cup) raw peanuts &amp; 10 ml (2 tsp) oil</li><li>10 curry leaves, 1/2 tsp mustard seeds, 1/2 tsp turmeric &amp; 1/2 tsp salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 130 kcal (approx.) | Protein: 4 g | Carbs: 19 g | Fat: 4 g | Fiber: 2 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Dry-roast makhana and puffed rice separately until crisp.</li><li>Heat oil, roast peanuts 3 minutes, add mustard seeds, curry leaves, turmeric, and salt.</li><li>Toss puffed rice and makhana into the spice oil over low heat for 2 minutes; cool completely.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Always cool completely before sealing in a jar so it stays crisp.</p>
+            <p><strong>Substitutions:</strong> Swap peanuts with toasted pumpkin seeds and almonds.</p>
+            <p><strong>Storage:</strong> Airtight container up to 2 weeks.</p>
+            <p><strong>Allergens:</strong> Peanuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 7 -->
+  <section class="page-break" id="ch7">
+    <div class="chapter-head"><span class="chapter-num">Chapter 7</span><h2>Baked &amp; Roasted Snacks</h2><p>Homemade hummus, crispy wedges, seeded crackers, and no-bake energy bites.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Mediterranean</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Creamy Lemon-Garlic Homemade Hummus</h3>
+          <p class="recipe-intro">Far fresher and creamier than store-bought tubs—ready in 10 minutes.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_global_meals.jpg" alt="Creamy Lemon-Garlic Homemade Hummus" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>250 g (1.5 cups) cooked chickpeas, rinsed</li><li>45 g (3 tbsp) tahini &amp; 30 ml (2 tbsp) fresh lemon juice</li><li>1 small clove garlic, 1/2 tsp cumin, 1/2 tsp salt &amp; 30 ml (2 tbsp) ice water</li><li>15 ml (1 tbsp) extra virgin olive oil for drizzling</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 170 kcal per serving (approx.) | Protein: 6 g | Carbs: 16 g | Fat: 9 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend tahini and lemon juice first for 30 seconds until whipped and pale.</li><li>Add chickpeas, garlic, cumin, salt, and ice water; blend 2 minutes until ultra-smooth.</li><li>Spoon into a bowl, swirl with olive oil, and serve with cucumber, carrot sticks, or crackers.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Blending tahini and lemon first before adding chickpeas gives restaurant-level creaminess.</p>
+            <p><strong>Substitutions:</strong> Use smooth peanut butter if tahini isn't available.</p>
+            <p><strong>Storage:</strong> Refrigerate in a sealed jar up to 5 days.</p>
+            <p><strong>Allergens:</strong> Sesame</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Crispy Baked Sweet Potato Wedges</h3>
+          <p class="recipe-intro">A comforting, fiber-rich snack or side dish baked crisp in the oven.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 24 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_snacks.jpg" alt="Crispy Baked Sweet Potato Wedges" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>300 g (2 medium) sweet potatoes, scrubbed and cut into wedges</li><li>10 ml (2 tsp) olive oil &amp; 1 tsp cornstarch (optional for extra crispness)</li><li>1/2 tsp smoked paprika, 1/2 tsp garlic powder &amp; 1/2 tsp sea salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 175 kcal (approx.) | Protein: 3 g | Carbs: 32 g | Fat: 5 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 215°C (420°F). Toss wedges with cornstarch, then olive oil and spices.</li><li>Arrange in a single layer without overlapping and bake 22–24 minutes, flipping halfway.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Leave space between wedges on the pan so they roast rather than steam.</p>
+            <p><strong>Substitutions:</strong> Air-fry at 200°C (390°F) for 14–16 minutes.</p>
+            <p><strong>Storage:</strong> Best served hot and crisp.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span>
+          </div>
+          <h3>Seeded Whole-Grain Oat Crackers</h3>
+          <p class="recipe-intro">Ideal for pairing with homemade hummus or yogurt dips.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 18 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_indian_namkeen.jpg" alt="Seeded Whole-Grain Oat Crackers" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (1 cup) oat flour &amp; 30 g (1/3 cup) rolled oats</li><li>15 g (2 tbsp) flaxseeds, 15 g (2 tbsp) sesame seeds &amp; 1/2 tsp dried rosemary</li><li>15 ml (1 tbsp) olive oil, 1/2 tsp salt &amp; 90 ml (approx. 1/3 cup) warm water</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 180 kcal (approx.) | Protein: 5 g | Carbs: 23 g | Fat: 8 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 180°C (350°F). Mix dry ingredients, stir in olive oil and warm water to form a dough.</li><li>Roll thin between two sheets of parchment paper and score into squares.</li><li>Bake 16–18 minutes until crisp and golden; cool completely before snapping apart.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Rolling between parchment paper prevents sticking without adding extra flour.</p>
+            <p><strong>Substitutions:</strong> Swap rosemary for thyme or everything-bagel seasoning.</p>
+            <p><strong>Storage:</strong> Airtight container up to 2 weeks.</p>
+            <p><strong>Allergens:</strong> Sesame</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free (with GF oats)</span>
+          </div>
+          <h3>No-Bake Date &amp; Peanut Butter Energy Bites</h3>
+          <p class="recipe-intro">A 10-minute no-bake snack naturally sweetened only with dates.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_snacks.jpg" alt="No-Bake Date &amp; Peanut Butter Energy Bites" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (3/4 cup) soft pitted dates</li><li>48 g (3 tbsp) natural peanut butter</li><li>45 g (1/2 cup) rolled oats, 12 g (1 tbsp) chia seeds &amp; pinch sea salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 225 kcal per serving (3 bites, approx.) | Protein: 6 g | Carbs: 31 g | Fat: 9 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Pulse dates in a food processor (or mash finely) until sticky.</li><li>Mix in peanut butter, rolled oats, chia seeds, and salt until combined.</li><li>Roll into 12 bite-sized balls and chill 20 minutes.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> If dates feel dry, soak in warm water 5 minutes and pat dry before mixing.</p>
+            <p><strong>Substitutions:</strong> Use almond butter or sunflower seed butter for peanut-free households.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 2 weeks.</p>
+            <p><strong>Allergens:</strong> Peanuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 8 -->
+  <section class="page-break" id="ch8">
+    <div class="chapter-head"><span class="chapter-num">Chapter 8</span><h2>Naturally Sweetened Desserts</h2><p>No-added-sugar and naturally sweetened treats made with dates, bananas, fruit, nuts, and cacao.</p></div>
+    <div class="info-panel">
+      <h3>Healthy Sweets Policy</h3>
+      <p>Recipes in this chapter are labeled either <strong>No Added Sugar</strong> (sweetened only with whole fruits or dates) or <strong>Naturally Sweetened</strong> (using small measured amounts of pure maple syrup, honey, or jaggery). Please note that dates, honey, maple syrup, and fruit naturally contain sugars and are best enjoyed in balanced portions.</p>
+    </div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Dates &amp; Nuts Energy Ladoo</h3>
+          <p class="recipe-intro">A no-added-sugar traditional sweet bite naturally sweetened only with whole pitted dates.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 5 mins</span>
+            <span><strong>Servings:</strong> 8</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Dates &amp; Nuts Energy Ladoo" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1.25 cups) soft pitted dates</li><li>60 g (1/2 cup) almonds, 50 g (1/2 cup) walnuts &amp; 30 g (1/4 cup) pistachios, roughly chopped</li><li>10 ml (2 tsp) pure ghee or coconut oil &amp; 1/2 tsp ground cardamom</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 155 kcal per serving (2 small ladoos, approx.) | Protein: 3 g | Carbs: 21 g | Fat: 7 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Dry-roast chopped almonds, walnuts, and pistachios in a pan for 3–4 minutes until fragrant.</li><li>Pulse pitted dates in a food processor until a sticky paste forms (or warm gently with ghee to soften).</li><li>Mix warm dates, toasted nuts, and cardamom together, then roll into 12–16 bite-sized ladoos.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Naturally occurring sugars from dates are present—1 ladoo is plenty for a sweet fix.</p>
+            <p><strong>Substitutions:</strong> Add 2 tbsp toasted pumpkin and sunflower seeds for a nut-lighter version.</p>
+            <p><strong>Storage:</strong> Airtight container for 2 weeks at room temperature or 1 month refrigerated.</p>
+            <p><strong>Allergens:</strong> Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">Naturally Sweetened</span>
+          </div>
+          <h3>Roasted Ragi &amp; Date Ladoo</h3>
+          <p class="recipe-intro">A comforting traditional sweet made wholesome with mineral-rich ragi and dates.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 10 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Roasted Ragi &amp; Date Ladoo" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>120 g (1 cup) ragi (finger millet) flour</li><li>30 ml (2 tbsp) pure ghee</li><li>140 g (3/4 cup) soft pitted dates, finely chopped or pulsed</li><li>30 g (1/4 cup) toasted chopped almonds &amp; 1/2 tsp cardamom</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 185 kcal (approx.) | Protein: 3 g | Carbs: 27 g | Fat: 7 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Roast ragi flour in ghee over low heat for 7–8 minutes until nutty and aromatic.</li><li>Turn off heat, add date paste, almonds, and cardamom, and mix thoroughly while warm.</li><li>Shape into 12 smooth ladoos while still warm.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Roasting ragi slowly on low heat removes any raw flavor.</p>
+            <p><strong>Substitutions:</strong> Use coconut oil instead of ghee for a dairy-free sweet.</p>
+            <p><strong>Storage:</strong> Keeps 2 weeks in an airtight jar.</p>
+            <p><strong>Allergens:</strong> Dairy (ghee), Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Coconut Date Barfi</h3>
+          <p class="recipe-intro">No refined sugar or condensed milk—just toasted coconut, sweet dates, and cardamom.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 6 mins</span>
+            <span><strong>Servings:</strong> 8</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Coconut Date Barfi" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>100 g (1.25 cups) unsweetened desiccated coconut</li><li>180 g (1 cup) soft pitted dates, pulsed to a paste</li><li>1/2 tsp cardamom powder &amp; 2 tbsp chopped pistachios</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 145 kcal per square (approx.) | Protein: 2 g | Carbs: 19 g | Fat: 8 g | Fiber: 3 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Lightly toast desiccated coconut in a dry pan for 2 minutes until fragrant.</li><li>Add date paste and cardamom; stir on low heat for 3–4 minutes until combined.</li><li>Press firmly into a parchment-lined square dish, sprinkle pistachios, chill 30 minutes, and slice into squares.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Press firmly with the back of a flat glass so squares hold cleanly.</p>
+            <p><strong>Substitutions:</strong> Use fresh grated coconut and refrigerate for a softer texture.</p>
+            <p><strong>Storage:</strong> Refrigerate in an airtight box up to 10 days.</p>
+            <p><strong>Allergens:</strong> Tree nuts (pistachios)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">Naturally Sweetened</span>
+          </div>
+          <h3>Naturally Sweetened Carrot Halwa</h3>
+          <p class="recipe-intro">Classic winter comfort dessert made with reduced-sugar natural sweetness from dates.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 15 mins</span>
+            <span><strong>Cook:</strong> 25 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="Naturally Sweetened Carrot Halwa" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>400 g (3.5 cups) finely grated red or orange carrots</li><li>360 ml (1.5 cups) milk (or oat milk)</li><li>15 ml (1 tbsp) pure ghee &amp; 100 g (1/2 cup) finely chopped soft dates</li><li>1/2 tsp cardamom powder &amp; 20 g (2 tbsp) sliced almonds</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 225 kcal (approx.) | Protein: 5 g | Carbs: 34 g | Fat: 8 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Sauté grated carrots in ghee for 5 minutes until slightly softened.</li><li>Pour in milk and simmer uncovered 15–18 minutes, stirring occasionally, until milk reduces.</li><li>Stir in chopped dates and cardamom; cook 4 minutes until glossy and thick. Top with almonds.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Finely grating the carrots helps them cook tender and creamy.</p>
+            <p><strong>Substitutions:</strong> Use almond milk or oat milk for a dairy-free version.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 4 days; serve warm or chilled.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Naturally Sweetened</span>
+          </div>
+          <h3>Cardamom &amp; Saffron Chia-Oat Kheer</h3>
+          <p class="recipe-intro">A comforting bowl of warm kheer ready in 15 minutes using whole oats and dates.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 10 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="Cardamom &amp; Saffron Chia-Oat Kheer" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>45 g (1/2 cup) rolled oats &amp; 15 g (1 tbsp) chia seeds</li><li>420 ml (1.75 cups) milk or almond milk</li><li>40 g (3 tbsp) finely chopped soft dates, 1/4 tsp cardamom &amp; pinch saffron</li><li>15 g (2 tbsp) sliced pistachios</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 290 kcal (approx.) | Protein: 11 g | Carbs: 42 g | Fat: 9 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Simmer oats, milk, chopped dates, and saffron in a saucepan over medium-low heat for 6–7 minutes.</li><li>Remove from heat, stir in chia seeds and cardamom, and let rest 3 minutes to thicken.</li><li>Garnish with pistachios and serve warm or chilled.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Soaking saffron in 1 tbsp warm milk first releases richer color and aroma.</p>
+            <p><strong>Substitutions:</strong> Use unsweetened soy or almond milk for a plant-based kheer.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days; add a splash of milk before warming.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Dairy-Free</span>
+          </div>
+          <h3>3-Ingredient Banana Oat Cookies</h3>
+          <p class="recipe-intro">Zero added sugar, butter, or refined flour—naturally sweet from spotty ripe bananas.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 8 mins</span>
+            <span><strong>Cook:</strong> 14 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/cat_desserts.jpg" alt="3-Ingredient Banana Oat Cookies" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>2 very ripe mashed bananas (220 g)</li><li>120 g (1.25 cups) rolled oats &amp; 1/2 tsp ground cinnamon</li><li>30 g (1/4 cup) chopped walnuts or dark cacao nibs (optional)</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 160 kcal per 2 cookies (approx.) | Protein: 4 g | Carbs: 27 g | Fat: 4 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 175°C (350°F) and line a baking sheet with parchment.</li><li>Mash bananas smooth, stir in oats, cinnamon, and walnuts.</li><li>Scoop 8–10 mounds onto the sheet, flatten slightly, and bake 12–14 minutes.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> The riper and spottier the bananas, the sweeter the cookies.</p>
+            <p><strong>Substitutions:</strong> Fold in 2 tbsp raisins or unsweetened shredded coconut.</p>
+            <p><strong>Storage:</strong> Store in an airtight container up to 4 days refrigerated.</p>
+            <p><strong>Allergens:</strong> Tree nuts (optional walnuts)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Naturally Sweetened</span>
+          </div>
+          <h3>Warm Cinnamon Apple &amp; Oat Crumble</h3>
+          <p class="recipe-intro">Cozy dessert comfort made with whole rolled oats and gentle natural sweetness.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 24 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="Warm Cinnamon Apple &amp; Oat Crumble" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>3 sweet apples, cored and sliced (400 g) &amp; 1 tsp cinnamon</li><li>80 g (3/4 cup) rolled oats &amp; 30 g (1/4 cup) chopped pecans or walnuts</li><li>25 g (2 tbsp) melted ghee or coconut oil &amp; 20 ml (4 tsp) pure maple syrup</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 210 kcal (approx.) | Protein: 4 g | Carbs: 30 g | Fat: 9 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 180°C (350°F). Toss sliced apples with 1/2 tsp cinnamon in a baking dish.</li><li>Mix oats, pecans, remaining cinnamon, melted ghee, and maple syrup; scatter over apples.</li><li>Bake 22–24 minutes until apples are tender and topping is golden crisp.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Serve warm with a spoon of plain Greek yogurt.</p>
+            <p><strong>Substitutions:</strong> Use pears instead of apples, and coconut oil for vegan.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 3 days.</p>
+            <p><strong>Allergens:</strong> Dairy (ghee/butter), Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Flourless Almond-Date Chocolate Brownies</h3>
+          <p class="recipe-intro">Rich chocolate flavor sweetened only with dates—zero refined white flour or cane sugar.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 12 mins</span>
+            <span><strong>Cook:</strong> 22 mins</span>
+            <span><strong>Servings:</strong> 6</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="Flourless Almond-Date Chocolate Brownies" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>150 g (1.5 cups) fine almond flour &amp; 30 g (1/3 cup) unsweetened cacao powder</li><li>160 g (3/4 cup) soft pitted date paste &amp; 2 large eggs</li><li>30 ml (2 tbsp) melted ghee or coconut oil, 1 tsp vanilla &amp; 1/2 tsp baking soda</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 245 kcal per brownie (approx.) | Protein: 7 g | Carbs: 24 g | Fat: 15 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Preheat oven to 175°C (350°F) and line an 20 cm (8-inch) square pan.</li><li>Whisk eggs, date paste, melted ghee, and vanilla smooth; fold in almond flour, cacao, and baking soda.</li><li>Bake 20–22 minutes until set at the edges and fudgy in the center. Cool before slicing.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Note: dates contain natural fruit sugars; enjoy one square as an occasional treat.</p>
+            <p><strong>Substitutions:</strong> Use 2 flax eggs (2 tbsp ground flax + 6 tbsp water) for eggless brownies.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 5 days.</p>
+            <p><strong>Allergens:</strong> Tree nuts (almond), Eggs</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Creamy Berry &amp; Yogurt Popsicles</h3>
+          <p class="recipe-intro">A cool, family-friendly frozen treat with real fruit and yogurt.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 8 mins (+ freeze)</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 4</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="Creamy Berry &amp; Yogurt Popsicles" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>240 g (1 cup) plain Greek yogurt</li><li>150 g (1 cup) ripe strawberries or mango, mashed</li><li>1/2 ripe mashed banana (50 g) &amp; 1/2 tsp vanilla extract</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 85 kcal per pop (approx.) | Protein: 6 g | Carbs: 11 g | Fat: 2 g | Fiber: 1 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Whisk Greek yogurt, mashed banana, and vanilla smooth.</li><li>Swirl in mashed strawberries or mango, pour into popsicle molds, and freeze 4–6 hours.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Run warm water over the outside of the mold for 5 seconds to release pops cleanly.</p>
+            <p><strong>Substitutions:</strong> Use coconut yogurt for dairy-free popsicles.</p>
+            <p><strong>Storage:</strong> Keeps frozen up to 1 month.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Creamy Choco-Date Peanut Butter Shake</h3>
+          <p class="recipe-intro">Calorie-dense, protein-containing shake using whole pantry ingredients.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="Creamy Choco-Date Peanut Butter Shake" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>1 frozen banana (110 g) &amp; 2 soft pitted dates (20 g)</li><li>24 g (1.5 tbsp) natural peanut butter &amp; 1 tbsp raw cacao powder</li><li>240 ml (1 cup) dairy milk or soy milk &amp; pinch sea salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 455 kcal (approx.) | Protein: 16 g | Carbs: 59 g | Fat: 18 g | Fiber: 7 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Add all ingredients to a high-speed blender and blend 45 seconds until thick and frothy.</li><li>Pour into a chilled glass and enjoy immediately.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Soak dates in warm water 5 minutes if your blender isn't high-powered.</p>
+            <p><strong>Substitutions:</strong> Swap peanut butter for almond butter or sunflower seed butter.</p>
+            <p><strong>Storage:</strong> Best served immediately.</p>
+            <p><strong>Allergens:</strong> Peanuts, Dairy (optional)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>2-Ingredient Berry &amp; Banana Nice Cream</h3>
+          <p class="recipe-intro">A light, naturally sweet homemade ice cream alternative with zero dairy or added sugar.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="2-Ingredient Berry &amp; Banana Nice Cream" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>2 frozen sliced bananas (220 g)</li><li>80 g (1/2 cup) frozen strawberries or raspberries</li><li>30 ml (2 tbsp) milk or coconut cream (just enough to blend) &amp; fresh mint</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 135 kcal (approx.) | Protein: 2 g | Carbs: 32 g | Fat: 1 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Pulse frozen bananas and berries in a food processor until crumbly, then blend with 2 tbsp liquid until creamy soft-serve forms.</li><li>Scoop into bowls, garnish with fresh mint or crushed pistachios, and serve right away.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Freeze ripe banana slices flat on a tray so they blend smoothly without straining your blender.</p>
+            <p><strong>Substitutions:</strong> Add 1 tbsp cacao powder for chocolate nice cream.</p>
+            <p><strong>Storage:</strong> Best eaten soft-serve style immediately.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Silky Dark Chocolate Avocado Mousse</h3>
+          <p class="recipe-intro">Creamy texture from avocado with deep dark chocolate notes.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 7 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_snacks.jpg" alt="Silky Dark Chocolate Avocado Mousse" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>1 ripe avocado (150 g), 25 g (3 tbsp) raw cacao powder</li><li>30 ml (2 tbsp) pure maple syrup or date paste &amp; 30 ml (2 tbsp) milk or almond milk</li><li>1/2 tsp vanilla extract &amp; 15 g (2 tbsp) crushed walnuts</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 245 kcal (approx.) | Protein: 4 g | Carbs: 21 g | Fat: 18 g | Fiber: 8 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend avocado, cacao, maple syrup, milk, and vanilla until completely silky and glossy.</li><li>Spoon into small ramekins, chill 15 minutes, and top with crushed walnuts.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use a very ripe avocado so there is zero green aftertaste.</p>
+            <p><strong>Substitutions:</strong> Top with fresh raspberries for bright tartness.</p>
+            <p><strong>Storage:</strong> Refrigerate covered up to 2 days.</p>
+            <p><strong>Allergens:</strong> Tree nuts (optional walnuts)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>2-Minute Banana-Walnut Oat Mug Cake</h3>
+          <p class="recipe-intro">Satisfies warm cake cravings in 2 minutes using everyday kitchen staples.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 2 mins</span>
+            <span><strong>Cook:</strong> 2 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_bread_cake.jpg" alt="2-Minute Banana-Walnut Oat Mug Cake" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>1 ripe mashed banana (100 g) &amp; 25 g (3 tbsp) oat flour</li><li>15 g (1 tbsp) almond butter, 10 g (1 tbsp) chopped walnuts &amp; 1/4 tsp baking powder</li><li>1/4 tsp cinnamon &amp; 15 ml (1 tbsp) milk</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 355 kcal (approx.) | Protein: 9 g | Carbs: 45 g | Fat: 16 g | Fiber: 6 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Mash banana directly inside a microwave-safe mug.</li><li>Stir in oat flour, almond butter, milk, baking powder, cinnamon, and walnuts.</li><li>Microwave on high for 75–90 seconds until puffed and set. Let cool 1 minute.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use a wide mug so the cake has room to rise without overflowing.</p>
+            <p><strong>Substitutions:</strong> Use peanut butter in place of almond butter.</p>
+            <p><strong>Storage:</strong> Enjoy warm right away.</p>
+            <p><strong>Allergens:</strong> Tree nuts (almond/walnut)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 9 -->
+  <section class="page-break" id="ch9">
+    <div class="chapter-head"><span class="chapter-num">Chapter 9</span><h2>Healthy Smoothies &amp; Drinks</h2><p>Probiotic lassi, spiced chaas, berry bowls, and nourishing smoothies.</p></div>
+    
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Mango Cardamom Probiotic Lassi</h3>
+          <p class="recipe-intro">Naturally sweet from ripe mangoes—no refined sugar needed.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_sweets_shake_icecream.jpg" alt="Mango Cardamom Probiotic Lassi" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>200 g (1.25 cups) ripe mango cubes</li><li>240 g (1 cup) plain yogurt (dahi) &amp; 120 ml (1/2 cup) cold water or milk</li><li>1/4 tsp ground cardamom &amp; 1 tbsp crushed pistachios</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 190 kcal (approx.) | Protein: 7 g | Carbs: 29 g | Fat: 5 g | Fiber: 2 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend mango, yogurt, water, and cardamom until smooth and frothy.</li><li>Pour into chilled glasses and top with crushed pistachios.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Use frozen mango chunks for an extra-thick, frosty texture.</p>
+            <p><strong>Substitutions:</strong> Use coconut yogurt for a dairy-free lassi.</p>
+            <p><strong>Storage:</strong> Best served fresh; keeps 24 hours refrigerated.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Spiced Mint Buttermilk (Chaas)</h3>
+          <p class="recipe-intro">A cooling midday beverage that pairs wonderfully with Indian lunches.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 2</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_pantry.jpg" alt="Spiced Mint Buttermilk (Chaas)" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>180 g (3/4 cup) plain fresh curd (yogurt)</li><li>300 ml (1.25 cups) chilled water</li><li>10 fresh mint leaves, 1/2 tsp roasted cumin powder, 1/4 tsp grated ginger &amp; 1/4 tsp black salt</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 70 kcal (approx.) | Protein: 4 g | Carbs: 6 g | Fat: 3 g | Fiber: 0 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend yogurt, water, mint leaves, roasted cumin, ginger, and black salt for 20 seconds until frothy.</li><li>Serve chilled in glasses garnished with a mint sprig.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Dry-roast cumin seeds and crush them fresh for the best aroma.</p>
+            <p><strong>Substitutions:</strong> Use plain unsweetened kefir diluted with water.</p>
+            <p><strong>Storage:</strong> Refrigerate up to 24 hours; stir well before serving.</p>
+            <p><strong>Allergens:</strong> Dairy</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Indian</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Gluten-Free</span><span class="pill soft">No Added Sugar</span>
+          </div>
+          <h3>Warm Soaked Almond, Fig &amp; Saffron Milk</h3>
+          <p class="recipe-intro">Naturally sweet and comforting, ideal for calm evenings or healthy calorie support.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins (+ soaking)</span>
+            <span><strong>Cook:</strong> 5 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_pantry.jpg" alt="Warm Soaked Almond, Fig &amp; Saffron Milk" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>10 soaked almonds, peeled &amp; 2 soaked dried figs (anjeer)</li><li>240 ml (1 cup) milk or almond milk</li><li>3 saffron strands &amp; pinch ground cardamom</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 290 kcal (approx.) | Protein: 11 g | Carbs: 28 g | Fat: 15 g | Fiber: 4 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend peeled almonds and figs with 60 ml milk until smooth.</li><li>Simmer remaining milk with saffron and cardamom for 3 minutes, stir in the almond-fig paste, and serve warm.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Soaking almonds overnight makes peeling the skins effortless.</p>
+            <p><strong>Substitutions:</strong> Use oat milk for a comforting plant-based version.</p>
+            <p><strong>Storage:</strong> Best consumed warm right after preparing.</p>
+            <p><strong>Allergens:</strong> Dairy, Tree nuts</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="recipe-entry">
+      <div class="recipe-entry-header">
+        <div class="recipe-entry-meta-col">
+          <div class="pill-row">
+            <span class="pill">Global</span>
+            <span class="pill">Easy</span>
+            <span class="pill soft">Vegetarian</span><span class="pill soft">Vegan</span><span class="pill soft">Gluten-Free</span>
+          </div>
+          <h3>Green Spinach, Kiwi &amp; Ginger Smoothie</h3>
+          <p class="recipe-intro">Naturally bright and energizing with whole fruit and leafy greens.</p>
+          <div class="quick-stats">
+            <span><strong>Prep:</strong> 5 mins</span>
+            <span><strong>Cook:</strong> 0 mins</span>
+            <span><strong>Servings:</strong> 1</span>
+          </div>
+        </div>
+        <div class="recipe-entry-img">
+          <img src="../assets/chapter_pantry.jpg" alt="Green Spinach, Kiwi &amp; Ginger Smoothie" />
+        </div>
+      </div>
+
+      <div class="recipe-entry-body">
+        <div class="ing-col">
+          <h4>Ingredients</h4>
+          <ul><li>30 g (1 cup) fresh baby spinach &amp; 1 peeled ripe kiwi (75 g)</li><li>1/2 ripe banana (50 g) &amp; 1/2 tsp grated fresh ginger</li><li>240 ml (1 cup) cold water or coconut water &amp; 1 tsp chia seeds</li></ul>
+          <div class="nutrition-box">
+            <strong>Approximate Nutrition (per serving):</strong><br/>
+            Calories: 135 kcal (approx.) | Protein: 3 g | Carbs: 29 g | Fat: 2 g | Fiber: 5 g
+          </div>
+        </div>
+        <div class="inst-col">
+          <h4>Step-by-Step Instructions</h4>
+          <ol><li>Blend spinach and liquid first for 15 seconds until smooth.</li><li>Add kiwi, banana, ginger, and chia seeds; blend 30 seconds and serve chilled.</li></ol>
+          <div class="notes-box">
+            <p><strong>Cooking Tip:</strong> Blending greens with liquid first prevents leafy bits in the final drink.</p>
+            <p><strong>Substitutions:</strong> Swap kiwi for 1/2 cup chopped pineapple or green apple.</p>
+            <p><strong>Storage:</strong> Best consumed fresh.</p>
+            <p><strong>Allergens:</strong> None</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+  </section>
+
+  <!-- CHAPTER 10 -->
+  <section class="page-break" id="ch10">
+    <div class="chapter-head"><span class="chapter-num">Chapter 10</span><h2>7-Day Healthy Meal Planner</h2><p>A balanced weekly rotation combining Indian classics and global favorites.</p></div>
+    <table>
+      <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Evening Snack</th><th>Dinner</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Day 1</strong></td><td>Vegetable Poha (Indian) or Overnight Oats (Global)</td><td>Millet Khichdi with Curd</td><td>Roasted Masala Makhana</td><td>Herb Baked Salmon / Paneer &amp; Greens</td></tr><tr><td><strong>Day 2</strong></td><td>Moong Dal Chilla (Indian) or Avocado Toast (Global)</td><td>Mediterranean Chickpea Salad</td><td>Homemade Hummus &amp; Carrot Sticks</td><td>Mixed Dal &amp; Multigrain Roti</td></tr><tr><td><strong>Day 3</strong></td><td>Greek Yogurt Parfait</td><td>Tandoori Paneer &amp; Veggie Rice Bowl</td><td>Masala Roasted Chana</td><td>Mediterranean Red Lentil Soup &amp; Toast</td></tr><tr><td><strong>Day 4</strong></td><td>Vegetable Oats Upma</td><td>Roasted Veggie &amp; Quinoa Power Bowl</td><td>No-Bake Date &amp; Peanut Butter Bites</td><td>Light Palak Paneer &amp; Multigrain Roti</td></tr><tr><td><strong>Day 5</strong></td><td>Cottage Cheese &amp; Oat Pancakes</td><td>Homestyle Rajma &amp; Brown Rice</td><td>Baked Sweet Potato Wedges</td><td>Whole-Wheat Herb &amp; Veggie Pasta</td></tr><tr><td><strong>Day 6</strong></td><td>Instant Ragi Dosa &amp; Chutney</td><td>Herb-Grilled Chicken / Tofu Quinoa Bowl</td><td>Steamed Khaman Dhokla</td><td>Vegetable Pulao &amp; Spiced Chaas</td></tr><tr><td><strong>Day 7</strong></td><td>Antioxidant Berry Smoothie Bowl</td><td>Homestyle Chickpea Curry &amp; Rice</td><td>Banana Oat Cookies</td><td>Warm Spiced Indian Vegetable Soup &amp; Toast</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CHAPTER 11 -->
+  <section class="page-break" id="ch11">
+    <div class="chapter-head"><span class="chapter-num">Chapter 11</span><h2>30-Day Meal Planner</h2><p>Four-week framework for effortless family variety and home cooking rhythm.</p></div>
+    <table>
+      <thead><tr><th>Week</th><th>Focus</th><th>Featured Dishes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Week 1: Everyday Foundations</strong></td><td>Balanced breakfasts, simple one-pot lunches, and roasted snack swaps.</td><td>Poha, Overnight Oats, Millet Khichdi, Mediterranean Salad, Roasted Makhana, Date Ladoo.</td></tr><tr><td><strong>Week 2: Protein &amp; Fiber Variety</strong></td><td>Alternating Indian lentil classics with global quinoa, pasta, and wrap bowls.</td><td>Moong Dal Chilla, Mixed Dal, Quinoa Power Bowl, Chickpea Curry, Hummus &amp; Crackers.</td></tr><tr><td><strong>Week 3: Baked Namkeen &amp; Wholesome Sweets</strong></td><td>Batch-prepping baked snacks and naturally sweetened weekend desserts.</td><td>Baked Mathri, Baked Chakli, Rajma Bowl, Baked Salmon, Banana Oat Cookies, Chia Pudding.</td></tr><tr><td><strong>Week 4: Flexible Family Rotation</strong></td><td>Mixing your favorite Indian and global meals for effortless weekly meal prep.</td><td>Ragi Dosa, Palak Paneer, Lentil Soup, Vegetable Wraps, Banana-Walnut Oat Bread.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CHAPTER 12 -->
+  <section class="page-break" id="ch12">
+    <div class="chapter-head"><span class="chapter-num">Chapter 12</span><h2>Grocery Shopping Lists</h2><p>Organized pantry checklists for Indian and international kitchens.</p></div>
+    <div class="info-panel">
+      <h3>🇮🇳 Indian Kitchen Pantry List</h3>
+      <ul><li>Grains &amp; Flours: Thick poha, foxtail millet, basmati &amp; brown rice, whole-wheat atta, besan (chickpea flour), ragi flour, rolled oats.</li><li>Lentils &amp; Legumes: Yellow moong dal, toor/masoor dal, chickpeas (chana), red kidney beans (rajma).</li><li>Produce: Spinach, carrots, green peas, capsicum (bell pepper), tomatoes, onions, aubergine (eggplant), coriander (cilantro), mint, ginger, lemons.</li><li>Dairy, Nuts &amp; Seeds: Paneer, fresh curd (dahi), pure ghee, makhana, peanuts, almonds, walnuts, pistachios, sesame seeds, soft dates.</li><li>Spices: Turmeric, cumin, mustard seeds, coriander powder, garam masala, ajwain, cardamom, saffron, chaat masala, curry leaves.</li></ul>
+    </div>
+    <div class="info-panel">
+      <h3>🌍 International Kitchen Pantry List</h3>
+      <ul><li>Grains &amp; Breads: Rolled oats, oat flour, almond flour, quinoa, whole-wheat pasta, sourdough bread, whole-wheat tortillas.</li><li>Proteins: Chickpeas, red lentils, black/kidney beans, Greek yogurt, cottage cheese, feta, eggs, salmon fillets, chicken breast, firm tofu.</li><li>Produce: Avocados, sweet potatoes, zucchini (courgette), bell peppers, cherry tomatoes, cucumber, broccoli, baby spinach, bananas, berries, apples, kiwi.</li><li>Pantry &amp; Healthy Fats: Extra virgin olive oil, tahini, natural peanut butter, almond butter, raw cacao powder, chia seeds, flaxseeds, hemp seeds, pumpkin seeds.</li><li>Natural Sweeteners &amp; Herbs: Pitted Medjool dates, pure maple syrup, raw honey, cinnamon, dried oregano, Italian herbs, Dijon mustard.</li></ul>
+    </div>
+  </section>
+
+  <!-- CHAPTER 13 -->
+  <section class="page-break" id="ch13">
+    <div class="chapter-head"><span class="chapter-num">Chapter 13</span><h2>Healthy Ingredient Substitution Guide</h2><p>Cross-cultural kitchen equivalents for home cooks worldwide.</p></div>
+    <table>
+      <thead><tr><th>Indian Ingredient</th><th>Western / International Equivalent</th><th>Best Use</th></tr></thead>
+      <tbody>
+        <tr><td>Capsicum / Shimla Mirch</td><td>Bell Pepper</td><td>Chillas, stir-fries, salads, wraps</td></tr>
+        <tr><td>Fresh Coriander (Dhaniya)</td><td>Cilantro</td><td>Garnishes, chutneys, bowls, curries</td></tr>
+        <tr><td>Baingan</td><td>Aubergine / Eggplant</td><td>Baingan Bharta, roasted veggie trays</td></tr>
+        <tr><td>Tori / Lauki (or Zucchini)</td><td>Courgette / Zucchini</td><td>Soups, roasted bowls, pasta</td></tr>
+        <tr><td>Dahi (Plain Curd)</td><td>Plain Greek Yogurt / Kefir</td><td>Parfaits, lassi, chaas, marinades</td></tr>
+        <tr><td>Paneer</td><td>Extra-Firm Tofu or Halloumi / Feta</td><td>Palak Paneer, tikka bowls, salads</td></tr>
+        <tr><td>Malai</td><td>Fresh Cream / Heavy Cream (lightened with yogurt)</td><td>Rich gravies, desserts</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CHAPTER 14 & 15 -->
+  <section class="page-break" id="ch14">
+    <div class="chapter-head"><span class="chapter-num">Chapter 14</span><h2>Healthy Cooking Tips</h2><p>Everyday habits for flavorful, balanced home meals.</p></div>
+    <div class="info-panel">
+      <ul>
+        <li><strong>Gentle Cooking Methods:</strong> Favor steaming, oven-baking, and light pan-roasting over deep-frying.</li>
+        <li><strong>High-Fiber Choices:</strong> Incorporate whole grains (oats, millet, brown rice, quinoa), lentils, and vegetables daily.</li>
+        <li><strong>Portion &amp; Sugar Awareness:</strong> Enjoy naturally sweetened treats mindfully; natural sugars in dates and honey still contribute calories.</li>
+        <li><strong>Smart Meal Prep:</strong> Batch-roast chickpeas or makhana on Sundays for quick weekday snacks.</li>
+      </ul>
+    </div>
+
+    <div class="chapter-head" id="ch15" style="margin-top: 20px;">
+      <span class="chapter-num">Chapter 15</span>
+      <h2>Conclusion &amp; Health Disclaimer</h2>
+      <p>Thank you for cooking with THE WHOLESOME TABLE.</p>
+    </div>
+    <div class="info-panel">
+      <p style="margin-bottom: 10px;">We hope these 61 everyday recipes bring warmth, variety, and joy to your family table—whether you are preparing Masala Makhana in Mumbai, Quinoa Bowls in London, or Banana Oat Cookies in Toronto.</p>
+      <p style="font-size:8.6pt; color:var(--muted);"><strong>Health &amp; Nutrition Disclaimer:</strong> All recipes, meal planners, and approximate nutrition values in this cookbook are provided for general educational and home-cooking inspiration only. They do not constitute medical advice, diagnosis, or treatment. Nutrition figures are approximate estimates calculated from standard ingredient quantities and may vary by brand and portion size. Consult a qualified healthcare professional or registered dietitian regarding specific health conditions or allergies.</p>
+    </div>
+  </section>
+
+</body>
+</html>
