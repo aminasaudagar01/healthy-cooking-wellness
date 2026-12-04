@@ -113,10 +113,10 @@
       .join("");
   }
 
-  // Homepage: Featured Recipes (8 items)
+  // Homepage: Featured Recipes (6 items for compact layout)
   const featuredGrid = document.getElementById("featuredGrid");
   if (featuredGrid) {
-    const featured = recipes.filter((r) => r.featured).slice(0, 8);
+    const featured = recipes.filter((r) => r.featured).slice(0, 6);
     featuredGrid.innerHTML = featured.map(renderRecipeCard).join("");
   }
 

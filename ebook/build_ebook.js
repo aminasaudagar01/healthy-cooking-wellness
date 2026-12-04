@@ -78,6 +78,10 @@ function renderRecipePage(r, sectionLabel) {
             </div>
           </div>
         </div>
+
+        <div class="serving-footer">
+          <strong>Serving &amp; Balanced Plate Note:</strong> Pair this ${esc(r.cuisine.toLowerCase())} recipe with fresh seasonal vegetables, a source of fiber or protein, and a simple homemade drink for an everyday family meal. Always adjust spice levels and portion sizes to your household preference.
+        </div>
       </article>
     </section>
   `;
@@ -127,8 +131,8 @@ const html = `<!DOCTYPE html>
     body {
       font-family: "Plus Jakarta Sans", sans-serif;
       color: var(--charcoal);
-      font-size: 10pt;
-      line-height: 1.55;
+      font-size: 10.6pt;
+      line-height: 1.6;
       background: #fff;
     }
     h1, h2, h3, h4 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--forest); line-height: 1.18; }
@@ -227,51 +231,64 @@ const html = `<!DOCTYPE html>
     .recipe-page-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       background: #fff;
+      min-height: 242mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .recipe-entry-header {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 18px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
     .recipe-entry-img {
-      height: 195px;
-      border-radius: 12px;
+      height: 235px;
+      border-radius: 14px;
       overflow: hidden;
       border: 3px solid var(--beige);
     }
     .recipe-entry-img img { width: 100%; height: 100%; object-fit: cover; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-    .pill { font-size: 7.8pt; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--forest); color: #fff; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill { font-size: 8.2pt; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--forest); color: #fff; }
     .pill.soft { background: #edf1e7; color: var(--olive); }
-    .recipe-page-card h3 { font-size: 20pt; margin-bottom: 6px; }
-    .recipe-intro { font-size: 9.8pt; color: var(--muted); margin-bottom: 10px; }
-    .quick-stats { display: flex; gap: 16px; font-size: 9.2pt; color: var(--forest); }
+    .recipe-page-card h3 { font-size: 23pt; margin-bottom: 8px; }
+    .recipe-intro { font-size: 10.4pt; color: var(--muted); margin-bottom: 12px; }
+    .quick-stats { display: flex; gap: 18px; font-size: 9.8pt; color: var(--forest); }
 
-    .recipe-entry-body { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 18px; }
-    .recipe-entry-body h4 { font-size: 13.5pt; margin-bottom: 7px; color: var(--olive); }
+    .recipe-entry-body { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 20px; flex: 1; }
+    .recipe-entry-body h4 { font-size: 14.5pt; margin-bottom: 8px; color: var(--olive); }
     .recipe-entry-body ul, .recipe-entry-body ol {
       padding-left: 18px;
-      font-size: 9.4pt;
+      font-size: 10pt;
       display: grid;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
     .nutrition-box, .notes-box {
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 8.8pt;
-      line-height: 1.5;
+      padding: 12px 14px;
+      font-size: 9.3pt;
+      line-height: 1.55;
     }
-    .notes-box p { margin-bottom: 4px; }
+    .notes-box p { margin-bottom: 5px; }
     .notes-box p:last-child { margin-bottom: 0; }
+    .serving-footer {
+      margin-top: 16px;
+      background: var(--beige);
+      border-left: 4px solid var(--forest);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 9.2pt;
+      color: var(--forest);
+    }
 
     table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 8px; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }

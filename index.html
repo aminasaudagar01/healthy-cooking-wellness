@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE WHOLESOME TABLE | Healthy Food. Happy Living.</title>
+  <title>THE WHOLESOME TABLE | Healthy Food • Happy Living</title>
   <meta name="description" content="Discover delicious healthy recipes from around the world, from traditional Indian favorites to modern global meals. Simple ingredients, nourishing choices, and everyday cooking inspiration." />
-  <meta property="og:title" content="THE WHOLESOME TABLE | Healthy Food. Happy Living." />
+  <meta property="og:title" content="THE WHOLESOME TABLE | Healthy Food • Happy Living" />
   <meta property="og:description" content="Indian traditional recipes and global healthy meals for everyday family cooking." />
   <meta property="og:image" content="assets/cover_wholesome_table.jpg" />
   <meta property="og:type" content="website" />
@@ -31,12 +31,10 @@
         <a href="recipes.html">Recipes</a>
         <a href="recipes.html?category=indian-traditional">Indian Kitchen</a>
         <a href="recipes.html?category=global-meals">Global Kitchen</a>
-        <a href="recipes.html?category=baked-roasted-snacks">Healthy Snacks</a>
+        <a href="recipes.html?category=baked-roasted-snacks">Snacks</a>
         <a href="recipes.html?category=desserts">Desserts</a>
         <a href="#meal-planners">Meal Plans</a>
         <a href="cookbook.html">Cookbook</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-tools">
@@ -44,31 +42,31 @@
           <input type="search" placeholder="Search recipes..." aria-label="Search recipes" />
           <button type="submit" aria-label="Submit search">→</button>
         </form>
-        <a href="cookbook.html" class="btn btn-sm btn-primary">Get the Cookbook</a>
+        <a href="cookbook.html#checkout" class="btn btn-sm btn-primary">Get Cookbook — <span data-cookbook-price>₹599</span></a>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero">
+    <!-- 1. HERO SECTION -->
+    <section class="hero" style="padding: 48px 0 52px;">
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Indian Classics &amp; Global Everyday Favorites</span>
           <h1>Eat Well. Feel Good. Live Wholesome.</h1>
           <p class="hero-sub">
-            Discover delicious healthy recipes from around the world, from traditional Indian favorites to modern global meals.
-            Simple ingredients, nourishing choices, and everyday cooking inspiration.
+            Delicious healthy recipes from India and around the world—simple ingredients, metric &amp; US measurements,
+            healthy Indian namkeen, and naturally sweetened desserts.
           </p>
           <div class="hero-actions">
             <a href="recipes.html" class="btn btn-lg btn-primary">Explore Recipes</a>
-            <a href="cookbook.html" class="btn btn-lg btn-gold">Get the Cookbook</a>
+            <a href="cookbook.html#checkout" class="btn btn-lg btn-gold">Get the Cookbook — <span data-cookbook-price>₹599</span></a>
           </div>
           <div class="hero-badges">
-            <span class="hero-badge">🌿 <span data-recipe-count>50</span> Verified Recipes</span>
+            <span class="hero-badge">🌿 <span data-recipe-count>17</span> Unique Recipes</span>
             <span class="hero-badge">🇮🇳 Indian &amp; 🌍 Global Kitchens</span>
-            <span class="hero-badge">⚖️ Metric &amp; US Measurements</span>
+            <span class="hero-badge">⚖️ Metric &amp; US Units</span>
           </div>
         </div>
 
@@ -78,7 +76,7 @@
           </div>
           <div class="hero-img-stack">
             <div class="hero-img-sub">
-              <img src="assets/cat_global_meals.jpg" alt="Mediterranean chickpea quinoa bowl and avocado sourdough toast" />
+              <img src="assets/cat_global_meals.jpg" alt="Mediterranean chickpea quinoa bowl and avocado toast" />
             </div>
             <div class="hero-img-sub">
               <img src="assets/cat_indian_namkeen.jpg" alt="Healthy Indian namkeen including roasted makhana, baked mathri, and dhokla" />
@@ -88,179 +86,102 @@
       </div>
     </section>
 
-    <!-- EXPLORE RECIPE CATEGORIES (12 CATEGORIES) -->
+    <!-- 2. COMPACT CATEGORY STRIP + FEATURED RECIPES -->
     <section class="section" id="categories">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Browse by Collection</span>
-          <h2>Explore Recipe Categories</h2>
-          <p>Practical, flavorful categories designed for everyday home cooks in India, the US, the UK, Canada, and Australia.</p>
+          <span class="eyebrow">Browse &amp; Cook</span>
+          <h2>Popular Recipes &amp; Collections</h2>
+          <p>Jump straight into any category or explore our featured Indian and international dishes.</p>
         </div>
-        <div class="cat-grid" id="categoryGrid"></div>
-      </div>
-    </section>
 
-    <!-- FEATURED RECIPES -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Editor's Selection</span>
-          <h2>Featured Everyday Recipes</h2>
-          <p>Balanced, reproducible meals with dual metric and US customary measurements.</p>
+        <div class="filter-bar" style="margin-bottom: 30px;">
+          <a href="recipes.html?category=healthy-breakfast" class="filter-btn" style="text-decoration:none;">🍳 Healthy Breakfast</a>
+          <a href="recipes.html?category=indian-traditional" class="filter-btn" style="text-decoration:none;">🇮🇳 Indian Kitchen</a>
+          <a href="recipes.html?category=global-meals" class="filter-btn" style="text-decoration:none;">🌍 Global Kitchen</a>
+          <a href="recipes.html?category=protein-rich" class="filter-btn" style="text-decoration:none;">💪 Protein-Rich</a>
+          <a href="recipes.html?category=indian-namkeen" class="filter-btn" style="text-decoration:none;">🥨 Indian Namkeen</a>
+          <a href="recipes.html?category=baked-roasted-snacks" class="filter-btn" style="text-decoration:none;">🔥 Baked Snacks</a>
+          <a href="recipes.html?category=desserts" class="filter-btn" style="text-decoration:none;">🍯 Natural Desserts</a>
+          <a href="recipes.html?category=smoothies-drinks" class="filter-btn" style="text-decoration:none;">🥤 Smoothies &amp; Drinks</a>
         </div>
+
         <div class="recipe-grid" id="featuredGrid"></div>
-        <div style="text-align:center; margin-top: 32px;">
-          <a href="recipes.html" class="btn btn-outline">View All <span data-recipe-count>50</span> Recipes →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- INDIAN KITCHEN -->
-    <section class="section" id="indian-kitchen">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Indian Kitchen</span>
-          <h2>Wholesome Indian Classics &amp; Baked Namkeen</h2>
-          <p>From Vegetable Poha, Moong Dal Chilla, and Millet Khichdi to Roasted Masala Makhana, Baked Mathri, and Dates &amp; Nuts Ladoo.</p>
-        </div>
-        <div class="recipe-grid" id="indianPreviewGrid"></div>
         <div style="text-align:center; margin-top: 28px;">
-          <a href="recipes.html?category=indian-traditional" class="btn btn-primary">Explore Indian Kitchen</a>
-          <a href="recipes.html?category=indian-namkeen" class="btn btn-outline" style="margin-left: 10px;">Explore Healthy Namkeen</a>
+          <a href="recipes.html" class="btn btn-outline">Explore All <span data-recipe-count>17</span> Recipes →</a>
         </div>
       </div>
     </section>
 
-    <!-- GLOBAL KITCHEN -->
-    <section class="section section-alt" id="global-kitchen">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Global Kitchen</span>
-          <h2>Modern International Meals &amp; Naturally Sweetened Treats</h2>
-          <p>Overnight Oats, Mediterranean Chickpea Salad, Quinoa Bowls, Lemon-Herb Baked Salmon, Homemade Hummus, and Banana Oat Cookies.</p>
+    <!-- 3. SINGLE COOKBOOK SPOTLIGHT -->
+    <section class="section section-beige" id="cookbook-spotlight">
+      <div class="container hero-grid">
+        <div style="background: var(--white); border: 4px solid var(--gold); border-radius: 20px; padding: 12px; box-shadow: var(--shadow);">
+          <img src="assets/cover_wholesome_table.jpg" alt="THE WHOLESOME TABLE COOKBOOK Cover" style="border-radius: 12px; width:100%; height: 290px; object-fit: cover;" />
         </div>
-        <div class="recipe-grid" id="globalPreviewGrid"></div>
-        <div style="text-align:center; margin-top: 28px;">
-          <a href="recipes.html?category=global-meals" class="btn btn-primary">Explore Global Kitchen</a>
-          <a href="recipes.html?category=desserts" class="btn btn-outline" style="margin-left: 10px;">Explore Desserts</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- HEALTHY COOKING TIPS -->
-    <section class="section section-beige" id="cooking-tips">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Kitchen Foundations</span>
-          <h2>Practical Healthy Cooking Tips</h2>
-          <p>Simple techniques and everyday ingredient swaps—no strict rules, no medical claims, just real home cooking.</p>
-        </div>
-        <div class="tips-grid">
-          <article class="tip-card">
-            <h3>Gentle Cooking Methods</h3>
-            <p>Steaming, oven-roasting, and light pan-searing preserve flavor and crispness while using far less oil than deep-frying.</p>
-          </article>
-          <article class="tip-card">
-            <h3>Balanced Plate Framework</h3>
-            <p>Aim to pair colorful vegetables, a fiber-rich grain (millet, brown rice, quinoa, or oats), and a protein source at each main meal.</p>
-          </article>
-          <article class="tip-card">
-            <h3>Smart Snack Swaps</h3>
-            <p>Keep roasted makhana, masala chana, baked whole-grain crackers, and homemade hummus ready for afternoon cravings.</p>
-          </article>
-          <article class="tip-card">
-            <h3>Added Sugar Awareness</h3>
-            <p>Enjoy naturally sweetened desserts made with dates, ripe bananas, or fruit purees—while remembering natural fruit sugars still count.</p>
-          </article>
-          <article class="tip-card">
-            <h3>International Substitutions</h3>
-            <p>Cook with what is local: swap paneer for tofu or feta, dahi (curd) for Greek yogurt, and capsicum for bell peppers.</p>
-          </article>
-          <article class="tip-card">
-            <h3>Weekly Meal Prep</h3>
-            <p>Soak lentils ahead, batch-cook a pot of quinoa or brown rice, and roast one tray of vegetables for quick 10-minute weekday bowls.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FREE RECIPES & NEWSLETTER -->
-    <section class="section" id="free-recipes">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Try Before You Buy</span>
-          <h2>Free Everyday Recipes</h2>
-          <p>Cook and enjoy these complete recipes immediately—no payment or sign-up required.</p>
-        </div>
-        <div class="recipe-grid" id="freeRecipesGrid" style="margin-bottom: 48px;"></div>
-
-        <div class="newsletter-box">
-          <div>
-            <span class="eyebrow" style="color: var(--gold);">Optional Newsletter</span>
-            <h2>Get New Seasonal Recipes by Email</h2>
-            <p>Receive 1–2 new Indian &amp; global recipes, printable meal-prep checklists, and cookbook updates. Unsubscribe anytime.</p>
+        <div>
+          <span class="eyebrow">One Complete Digital Edition</span>
+          <h2 style="font-size: 2.3rem; margin-bottom: 12px;">THE WHOLESOME TABLE COOKBOOK</h2>
+          <p style="color: var(--muted); margin-bottom: 16px;">
+            Get all <span data-recipe-count>17</span> unique Indian &amp; global recipes, dual metric/US measurements,
+            healthy Indian namkeen, no-added-sugar treats, 7-day meal planner, and dual grocery lists in one concise, printable PDF.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <a href="cookbook.html#checkout" class="btn btn-lg btn-primary">Buy Complete Cookbook — <span data-cookbook-price>₹599</span></a>
+            <a href="cookbook.html" class="btn btn-outline">See What's Inside</a>
           </div>
-          <form class="consent-form">
-            <input type="text" required placeholder="Your First Name" aria-label="First Name" />
-            <input type="email" required placeholder="Your Email Address" aria-label="Email Address" />
-            <label class="consent-check">
-              <input type="checkbox" required />
-              <span>Yes, I consent to receive recipe emails from THE WHOLESOME TABLE. I can unsubscribe anytime.</span>
-            </label>
-            <button type="submit" class="btn btn-gold">Subscribe to Free Recipes</button>
-          </form>
         </div>
       </div>
     </section>
 
-    <!-- 7-DAY & 30-DAY MEAL PLANNERS -->
+    <!-- 4. MEAL PLANNERS & OPTIONAL NEWSLETTER -->
     <section class="section section-alt" id="meal-planners">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Practical Planning</span>
-          <h2>7-Day &amp; 30-Day Meal Planners + Grocery Lists</h2>
-          <p>Balanced daily inspiration combining Indian and international meals. Designed for convenience—not medical outcomes.</p>
+          <h2>7-Day Meal Plan &amp; Pantry Lists</h2>
+          <p>Balanced weekly inspiration combining Indian classics and global meals.</p>
         </div>
 
         <div class="planner-tabs no-print">
           <button type="button" class="filter-btn active" data-planner="7day">7-Day Meal Plan</button>
           <button type="button" class="filter-btn" data-planner="30day">30-Day Overview</button>
-          <button type="button" class="filter-btn" data-planner="grocery">Printable Grocery Lists</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="window.print()">🖨️ Print Current Plan</button>
+          <button type="button" class="filter-btn" data-planner="grocery">Grocery Lists</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="window.print()">🖨️ Print</button>
         </div>
 
-        <div class="planner-table-wrap" id="plannerContent"></div>
+        <div class="planner-table-wrap" id="plannerContent" style="margin-bottom: 40px;"></div>
+
+        <div class="newsletter-box" style="padding: 30px 32px;">
+          <div>
+            <span class="eyebrow" style="color: var(--gold);">Optional Newsletter</span>
+            <h2 style="font-size: 1.8rem;">Get New Seasonal Recipes by Email</h2>
+            <p>Occasional Indian &amp; global recipe updates. Unsubscribe anytime.</p>
+          </div>
+          <form class="consent-form">
+            <input type="email" required placeholder="Your Email Address" aria-label="Email Address" />
+            <label class="consent-check">
+              <input type="checkbox" required />
+              <span>Yes, I consent to receive recipe emails from THE WHOLESOME TABLE.</span>
+            </label>
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
       </div>
     </section>
 
-    <!-- ABOUT & REVIEWS -->
+    <!-- 5. COMPACT ABOUT -->
     <section class="section" id="about">
-      <div class="container">
-        <div class="hero-grid" style="margin-bottom: 56px;">
-          <div>
-            <span class="eyebrow">Our Story</span>
-            <h2 style="font-size: 2.5rem; margin-bottom: 14px;">About THE WHOLESOME TABLE</h2>
-            <p style="color: var(--muted); font-size: 1.04rem; margin-bottom: 16px;">
-              The Wholesome Table was created to make everyday healthy cooking easier, more enjoyable, and more accessible.
-              We bring together traditional Indian recipes and delicious global food ideas to inspire healthier choices for individuals and families.
-            </p>
-            <p style="color: var(--muted); font-size: 0.98rem;">
-              Every recipe is written with clear metric and US customary measurements so home cooks in Mumbai, London, Toronto, Sydney, and New York can cook side by side.
-            </p>
-          </div>
-          <div style="border-radius: 22px; overflow: hidden; border: 5px solid var(--white); box-shadow: var(--shadow); max-height: 360px;">
-            <img src="assets/avatar.jpg" alt="The Wholesome Table Home Kitchen Host" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-        </div>
-
-        <!-- Honest Customer Reviews Placeholder -->
-        <div class="panel-card" style="text-align: center; background: var(--beige);">
-          <span class="eyebrow">Community Feedback</span>
-          <h3 style="font-size: 1.9rem; margin-bottom: 8px;">Reader Reviews Coming Soon</h3>
-          <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">
-            We publish only verified feedback from real readers who have cooked from THE WHOLESOME TABLE COOKBOOK.
-            Have you tried a recipe? Share your honest experience via our contact email below.
+      <div class="container" style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;">
+        <div>
+          <span class="eyebrow">About Us</span>
+          <h2 style="font-size: 2.1rem; margin-bottom: 10px;">THE WHOLESOME TABLE</h2>
+          <p style="color: var(--muted);">
+            The Wholesome Table was created to make everyday healthy cooking easier, more enjoyable, and more accessible—bringing together traditional Indian recipes and delicious global food ideas for individuals and families.
           </p>
+        </div>
+        <div style="border-radius: 18px; overflow: hidden; border: 4px solid var(--white); box-shadow: var(--shadow); max-height: 240px;">
+          <img src="assets/avatar.jpg" alt="The Wholesome Table Kitchen Host" style="width:100%; height:100%; object-fit:cover;" />
         </div>
       </div>
     </section>
@@ -273,8 +194,7 @@
           <h4>THE WHOLESOME TABLE</h4>
           <p style="font-size: 0.92rem; margin-bottom: 10px;">Healthy Food • Happy Living</p>
           <p style="font-size: 0.86rem; opacity: 0.85;">
-            Support &amp; Inquiries:<br />
-            <a href="mailto:hello@thewholesometable.example" style="color: var(--gold);">hello@thewholesometable.example</a>
+            Support: <a href="mailto:hello@thewholesometable.example" style="color: var(--gold);">hello@thewholesometable.example</a>
           </p>
         </div>
         <div>
@@ -284,27 +204,24 @@
             <li><a href="recipes.html">All Recipes</a></li>
             <li><a href="cookbook.html">The Cookbook</a></li>
             <li><a href="#meal-planners">Meal Planners</a></li>
-            <li><a href="#about">About Us</a></li>
           </ul>
         </div>
         <div>
-          <h4>Popular Categories</h4>
+          <h4>Categories</h4>
           <ul class="footer-links">
             <li><a href="recipes.html?category=indian-traditional">Indian Kitchen</a></li>
             <li><a href="recipes.html?category=global-meals">Global Kitchen</a></li>
             <li><a href="recipes.html?category=indian-namkeen">Healthy Namkeen</a></li>
-            <li><a href="recipes.html?category=desserts">Naturally Sweetened Desserts</a></li>
-            <li><a href="recipes.html?category=protein-rich">Protein-Rich Recipes</a></li>
+            <li><a href="recipes.html?category=desserts">Natural Desserts</a></li>
           </ul>
         </div>
         <div>
-          <h4>Policies &amp; Social</h4>
+          <h4>Policies</h4>
           <ul class="footer-links">
             <li><a href="legal.html#privacy">Privacy Policy</a></li>
             <li><a href="legal.html#terms">Terms &amp; Conditions</a></li>
-            <li><a href="legal.html#refund">Digital Product Refund Policy</a></li>
-            <li><a href="legal.html#disclaimer">Health &amp; Nutrition Disclaimer</a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram • Facebook • Pinterest</a></li>
+            <li><a href="legal.html#refund">Refund Policy</a></li>
+            <li><a href="legal.html#disclaimer">Health Disclaimer</a></li>
           </ul>
         </div>
       </div>
